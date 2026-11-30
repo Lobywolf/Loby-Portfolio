@@ -7,6 +7,7 @@ const screenArrows = [...document.querySelectorAll('[data-screen-step]')];
 const categoryTrack = document.querySelector('.category-track');
 const categoryButtons = [...document.querySelectorAll('[data-category]')];
 const categoryPanels = [...document.querySelectorAll('.category')];
+const projectSubtabs = [...document.querySelectorAll('.category-subtabs')];
 const experienceLabels = document.querySelectorAll('[data-experience-since]');
 const previousProjectRoutes = new Map([
     ['jemo', 'jemo-1'],
@@ -94,6 +95,16 @@ function showScreen(id, resetScroll = true) {
     if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+function selectProjectSubpanel(tablist, id) {
+    tablist.querySelectorAll('[role="tab"]').forEach(button => {
+        const panelId = button.getAttribute('aria-controls');
+        const selected = panelId === id;
+        button.setAttribute('aria-selected', String(selected));
+        button.tabIndex = selected ? 0 : -1;
+        document.getElementById(panelId).hidden = !selected;
+    });
+}
+
 function followRoute() {
     cancelHomeScroll?.();
     const id = window.location.hash.slice(1) || 'inicio';
@@ -102,6 +113,8 @@ function followRoute() {
     const target = document.getElementById(projectId);
     const category = target?.closest('.category');
     if (category) {
+        const subpanel = target.closest('.category-subpanel');
+        if (subpanel) selectProjectSubpanel(category.querySelector('.category-subtabs'), subpanel.id);
         selectCategory(category.id);
         showScreen('proyectos', false);
         const headerHeight = document.querySelector('header').offsetHeight;
@@ -139,6 +152,7 @@ function setupTouchNavigation() {
     slider.addEventListener('touchstart', event => {
         clearGesture();
         if (!mobileLayout.matches || event.touches.length !== 1) return;
+        if (event.target.closest('.project-carousel')) return;
         const touch = event.touches[0];
         // Leave the edges available for the browser's back and forward gestures.
         if (touch.clientX < 24 || touch.clientX > document.documentElement.clientWidth - 24) return;
@@ -193,6 +207,83 @@ function setupTouchNavigation() {
     }, { passive: true });
 }
 
+function setupProjectCarousel(carousel) {
+    const track = carousel.querySelector('.carousel-track');
+    const previous = carousel.querySelector('[data-carousel-step="-1"]');
+    const next = carousel.querySelector('[data-carousel-step="1"]');
+    const position = carousel.querySelector('.carousel-position');
+    const total = track.children.length;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let drag;
+
+    function showSlide(index) {
+        const target = Math.max(0, Math.min(total - 1, index));
+        track.scrollTo({
+            left: target * track.getBoundingClientRect().width,
+            behavior: reducedMotion.matches ? 'instant' : 'smooth',
+        });
+    }
+
+    track.addEventListener('scroll', () => {
+        if (drag?.active || !track.clientWidth) return;
+        const index = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / track.clientWidth)));
+        if (index === current) return;
+        current = index;
+        position.textContent = `${current + 1} de ${total}`;
+        previous.setAttribute('aria-disabled', String(current === 0));
+        next.setAttribute('aria-disabled', String(current === total - 1));
+    }, { passive: true });
+
+    track.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || !event.target.matches('img')) return;
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener('pointermove', event => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const delta = drag.x - event.clientX;
+        if (!drag.active) {
+            if (Math.abs(delta) < 8 || Math.abs(delta) <= Math.abs(drag.y - event.clientY)) return;
+            drag.active = true;
+            drag.width = track.getBoundingClientRect().width;
+            drag.left = track.scrollLeft;
+            drag.index = Math.round(drag.left / drag.width);
+            track.classList.add('is-grabbing');
+            track.scrollTo({ left: drag.left, behavior: 'instant' });
+        }
+        track.scrollLeft = drag.left + Math.max(-drag.width, Math.min(drag.width, delta));
+    });
+
+    function finishDrag(event) {
+        if (!drag || event.pointerId !== drag.id) return;
+        const gesture = drag;
+        drag = undefined;
+        if (!gesture.active) return;
+        const delta = gesture.x - event.clientX;
+        const advance = event.type === 'pointerup' && Math.abs(delta) >= Math.min(60, gesture.width * .18);
+        track.classList.remove('is-grabbing');
+        showSlide(gesture.index + (advance ? Math.sign(delta) : 0));
+    }
+
+    track.addEventListener('pointerup', finishDrag);
+    track.addEventListener('pointercancel', finishDrag);
+    track.addEventListener('lostpointercapture', finishDrag);
+    previous.addEventListener('click', () => showSlide(current - 1));
+    next.addEventListener('click', () => showSlide(current + 1));
+    track.addEventListener('keydown', event => {
+        const targets = {
+            ArrowLeft: current - 1,
+            ArrowRight: current + 1,
+            Home: 0,
+            End: total - 1,
+        };
+        if (!Object.hasOwn(targets, event.key)) return;
+        event.preventDefault();
+        showSlide(targets[event.key]);
+    });
+}
+
 function returnHome(target) {
     if (window.scrollY <= 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return navigateTo(target);
@@ -240,7 +331,31 @@ categoryButtons.forEach(button => button.addEventListener('click', () => {
     adjustSliderHeight();
 }));
 setupKeyboard(document.querySelector('.category-tabs'));
+projectSubtabs.forEach(tablist => {
+    const activeButton = tablist.querySelector('[aria-selected="true"]');
+    selectProjectSubpanel(tablist, activeButton.getAttribute('aria-controls'));
+    setupKeyboard(tablist);
+    tablist.querySelectorAll('[role="tab"]').forEach(button => button.addEventListener('click', () => {
+        const id = button.getAttribute('aria-controls');
+        selectProjectSubpanel(tablist, id);
+        history.replaceState(null, '', `#${id}`);
+        adjustSliderHeight();
+    }));
+});
 setupTouchNavigation();
+document.querySelectorAll('.tool-toggle').forEach(button => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    panel.inert = true;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'false';
+        button.setAttribute('aria-expanded', String(expanded));
+        if (expanded) button.setAttribute('aria-label', 'Ver menos');
+        else button.removeAttribute('aria-label');
+        panel.inert = !expanded;
+    });
+});
+document.querySelectorAll('.project-carousel').forEach(setupProjectCarousel);
 screenArrows.forEach(button => button.addEventListener('click', () => {
     const index = screens.indexOf(currentScreen) + Number(button.dataset.screenStep);
     const id = screens[index];
