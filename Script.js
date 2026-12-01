@@ -343,17 +343,14 @@ projectSubtabs.forEach(tablist => {
     }));
 });
 setupTouchNavigation();
-document.querySelectorAll('.tool-toggle').forEach(button => {
+document.querySelectorAll('.tool-group-toggle').forEach(button => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
-    panel.inert = true;
-    button.hidden = false;
-    button.addEventListener('click', () => {
-        const expanded = button.getAttribute('aria-expanded') === 'false';
+    const setExpanded = expanded => {
         button.setAttribute('aria-expanded', String(expanded));
-        if (expanded) button.setAttribute('aria-label', 'Ver menos');
-        else button.removeAttribute('aria-label');
         panel.inert = !expanded;
-    });
+    };
+    setExpanded(false);
+    button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') === 'false'));
 });
 document.querySelectorAll('.project-carousel').forEach(setupProjectCarousel);
 screenArrows.forEach(button => button.addEventListener('click', () => {
