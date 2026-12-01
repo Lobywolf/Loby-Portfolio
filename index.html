@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- PENDIENTE: favicon con el logo personal (ver PENDIENTES.md) -->
 <link rel="stylesheet" href="Style.css?v=portafolio-14">
-<script src="Script.js?v=portafolio-9" defer></script>
+<script src="Script.js?v=portafolio-10" defer></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
@@ -596,8 +596,16 @@
 </section>
 <section class="projects page-width tab-panel" id="proyectos" aria-labelledby="projects-title">
 <h2 id="projects-title">Proyectos seleccionados</h2>
-<section class="case-studies" aria-labelledby="cases-title">
-<h3 id="cases-title" class="eyebrow">Casos destacados</h3>
+<div class="projects-layout">
+<nav class="project-guide" aria-label="Recorrido por los proyectos">
+<ol>
+<li><a href="#destacados" class="guide-stop"><span class="guide-icon" aria-hidden="true"><svg class="interface-icon" focusable="false"><use href="#icon-spark"/></svg></span><span class="guide-text"><strong>Destacados</strong><small data-guide-count=".case-card" data-guide-unit="caso|casos"></small></span></a></li>
+<li><a href="#todos-los-proyectos" class="guide-stop"><span class="guide-icon" aria-hidden="true"><svg class="interface-icon" focusable="false"><use href="#icon-briefcase"/></svg></span><span class="guide-text"><strong>Todos los proyectos</strong><small data-guide-count=".media-slot" data-guide-unit="proyecto|proyectos"></small></span></a></li>
+</ol>
+</nav>
+<div class="projects-content">
+<section class="case-studies" id="destacados" aria-labelledby="cases-title">
+<h3 id="cases-title" class="projects-section-title">Casos destacados</h3>
 <div class="case-grid">
 <a class="case-card" href="casos/manual-de-marca.html">
 <span class="case-icon" aria-hidden="true"><svg class="interface-icon" focusable="false"><use href="#icon-pen"/></svg></span>
@@ -619,6 +627,8 @@
 </a>
 </div>
 </section>
+<section class="all-projects" id="todos-los-proyectos" aria-labelledby="all-projects-title">
+<h3 id="all-projects-title" class="projects-section-title">Todos los proyectos</h3>
 <div class="category-tabs" role="tablist" aria-label="Áreas del portafolio">
 <button type="button" id="tab-mailing" role="tab" aria-controls="mailing" aria-selected="true" tabindex="0" data-category="mailing"><span class="category-tool" aria-hidden="true"><img src="img/iconos/mailchimp.webp" alt="" width="19" height="19" loading="lazy"></span><span>Comunicaciones</span></button>
 <button type="button" id="tab-ux-web" role="tab" aria-controls="ux-web" aria-selected="false" tabindex="-1" data-category="ux-web"><span class="category-tool" aria-hidden="true"><svg class="figma-logo" aria-hidden="true" focusable="false" width="19" height="19"><use href="#logo-figma"/></svg></span><span>UX y web</span></button>
@@ -887,6 +897,9 @@
 <p>Diseño de fichas para presentar las especificaciones de productos de iluminación solar.</p>
 </div>
 </article>
+</div>
+</section>
+</div>
 </div>
 </section>
 </div>

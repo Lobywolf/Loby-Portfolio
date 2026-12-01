@@ -14,6 +14,12 @@ const previousProjectRoutes = new Map([
     ['ptj', 'ptj-1'],
     ['ppe', 'ppe-1'],
 ]);
+const header = document.querySelector('header');
+const projectGuide = document.querySelector('.project-guide');
+const guideStops = [...projectGuide.querySelectorAll('.guide-stop')];
+const guideSections = guideStops.map(stop => document.getElementById(stop.hash.slice(1)));
+const mobileLayout = window.matchMedia('(max-width: 760px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let currentScreen = 'inicio';
 let currentCategory = 0;
 let cancelHomeScroll;
@@ -48,9 +54,40 @@ function alignNavIndicator() {
     navLinks.style.setProperty('--indicator-width', `${activeLink.offsetWidth}px`);
 }
 
+// Guía de Proyectos: marca la sección visible y llena el hilo entre las paradas.
+function updateProjectGuide() {
+    if (currentScreen !== 'proyectos') return;
+    const anchor = header.offsetHeight + window.innerHeight * .35;
+    const [first, last] = guideSections.map(section => section.getBoundingClientRect().top);
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const progress = atBottom ? 1 : Math.max(0, Math.min(1, (anchor - first) / (last - first)));
+    const active = progress >= 1 ? guideStops.length - 1 : 0;
+    guideStops.forEach((stop, index) => {
+        if (index === active) stop.setAttribute('aria-current', 'location');
+        else stop.removeAttribute('aria-current');
+    });
+    projectGuide.style.setProperty('--guide-progress', progress.toFixed(3));
+}
+
+function countGuideItems() {
+    projectGuide.querySelectorAll('[data-guide-count]').forEach(label => {
+        const total = document.getElementById('proyectos').querySelectorAll(label.dataset.guideCount).length;
+        const [one, many] = label.dataset.guideUnit.split('|');
+        label.textContent = `${total} ${total === 1 ? one : many}`;
+    });
+}
+
+function scrollToSection(target) {
+    const guideHeight = mobileLayout.matches ? projectGuide.offsetHeight : 0;
+    const top = window.scrollY + target.getBoundingClientRect().top - header.offsetHeight - guideHeight - 16;
+    window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+
 function updateLayout() {
+    document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
     adjustSliderHeight();
     alignNavIndicator();
+    updateProjectGuide();
 }
 
 function selectCategory(id) {
@@ -117,9 +154,14 @@ function followRoute() {
         if (subpanel) selectProjectSubpanel(category.querySelector('.category-subtabs'), subpanel.id);
         selectCategory(category.id);
         showScreen('proyectos', false);
-        const headerHeight = document.querySelector('header').offsetHeight;
         const top = window.scrollY + target.getBoundingClientRect().top;
-        window.scrollTo({ top: top - headerHeight - 16, behavior: 'instant' });
+        window.scrollTo({ top: top - header.offsetHeight - 16, behavior: 'instant' });
+        return;
+    }
+    const panel = target?.closest('.tab-panel');
+    if (panel) {
+        showScreen(panel.id, false);
+        scrollToSection(target);
         return;
     }
     showScreen(currentScreen, false);
@@ -137,7 +179,6 @@ function navigateTo(target, focusHeading = true) {
 }
 
 function setupTouchNavigation() {
-    const mobileLayout = window.matchMedia('(max-width: 760px)');
     let start;
     let preview;
 
@@ -213,7 +254,6 @@ function setupProjectCarousel(carousel) {
     const next = carousel.querySelector('[data-carousel-step="1"]');
     const position = carousel.querySelector('.carousel-position');
     const total = track.children.length;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0;
     let drag;
 
@@ -373,6 +413,15 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     });
 });
 updateToolExperience();
+countGuideItems();
+let guideFrame;
+window.addEventListener('scroll', () => {
+    if (guideFrame) return;
+    guideFrame = requestAnimationFrame(() => {
+        guideFrame = undefined;
+        updateProjectGuide();
+    });
+}, { passive: true });
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) updateToolExperience();
 });
