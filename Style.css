@@ -50,7 +50,7 @@ header nav { max-width: 1200px; margin: auto; padding: 18px 48px; display: flex;
 .screen-arrow { display: inline-grid; place-items: center; pointer-events: auto; width: 38px; height: 38px; flex: none; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .screen-arrow:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
 .screen-arrow:disabled { opacity: .35; cursor: default; }
-.slider-container { overflow: hidden; width: 100%; max-width: 1200px; margin-inline: auto; }
+.slider-container { overflow: hidden; overflow: clip; width: 100%; max-width: 1200px; margin-inline: auto; }
 .js :is(.slider-wrapper, .category-track) { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.25, 1, .5, 1), height .25s ease; }
 .js .slider-wrapper { will-change: transform; }
 .js .slider-wrapper:has(> .tools.active-panel) { transition-property: transform; }
@@ -115,6 +115,26 @@ header nav { max-width: 1200px; margin: auto; padding: 18px 48px; display: flex;
 h2 { font-size: 32px; line-height: 1.2; letter-spacing: -.9px; margin-top: 10px; }
 .projects { padding-top: 28px; padding-bottom: 28px; }
 .projects > h2 { margin-bottom: 22px; }
+/* Guía lateral: recorrido entre Destacados y Todos los proyectos */
+.projects-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
+.project-guide { position: sticky; top: calc(var(--header-h, 70px) + 24px); z-index: 2; }
+.project-guide ol { position: relative; display: grid; gap: 44px; margin: 0; padding: 0; list-style: none; }
+.project-guide ol::before, .project-guide ol::after { content: ''; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: var(--line); }
+.project-guide ol::after { background: var(--gradient); transform: scaleY(var(--guide-progress, 0)); transform-origin: top; transition: transform .2s linear; }
+.guide-stop { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--muted); text-decoration: none; }
+.guide-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); transition: background-color .25s, border-color .25s, color .25s, box-shadow .25s; }
+.guide-icon .interface-icon { width: 20px; height: 20px; }
+.guide-text { display: grid; min-width: 0; }
+.guide-text strong { font-size: .9375rem; line-height: 1.3; }
+.guide-text small { font-size: .8125rem; color: var(--muted); }
+.guide-stop[aria-current] { color: var(--ink); }
+.guide-stop[aria-current] .guide-icon { border-color: transparent; background: var(--gradient); color: #fff; box-shadow: 0 0 0 4px #8752ed30; }
+@media (hover: hover) {
+    .guide-stop:hover { color: var(--ink); }
+    .guide-stop:not([aria-current]):hover .guide-icon { border-color: var(--accent); color: var(--accent); }
+}
+.projects-section-title { margin: 0 0 14px; font-size: 1.375rem; letter-spacing: -.4px; }
+.all-projects { padding-top: 8px; }
 .category-tabs { display: none; }
 .js .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .category-tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-align: start; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; border-radius: 7px; padding: 8px 12px; font-size: 14px; }
@@ -185,7 +205,6 @@ h4 { font-size: 17px; font-weight: 600; }
 .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .social-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .case-studies { margin-bottom: 28px; }
-.case-studies > h3 { margin-bottom: 12px; font-size: 12px; }
 .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .case-card { display: flex; align-items: flex-start; gap: 14px; padding: 20px; border: 1px solid #b09aff55; border-radius: 12px; background: linear-gradient(140deg, #4a317b45, transparent 75%), var(--surface); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
 .case-card:hover { border-color: var(--accent); box-shadow: 0 8px 28px #8752ed30; transform: translateY(-2px); }
@@ -392,6 +411,15 @@ h4 { font-size: 17px; font-weight: 600; }
     .about { grid-template-columns: 1fr; gap: 20px; }
     .about > .references { grid-column: auto; }
     .projects > h2 { font-size: 28px; }
+    .projects-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .project-guide { top: var(--header-h, 60px); margin-inline: -24px; padding: 8px 24px; background: var(--bg); }
+    .project-guide ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .project-guide ol::before, .project-guide ol::after { top: auto; bottom: -9px; left: -24px; right: -24px; width: auto; height: 2px; border-radius: 0; }
+    .project-guide ol::after { transform: scaleX(var(--guide-progress, 0)); transform-origin: left; }
+    .guide-stop { gap: 8px; }
+    .guide-icon { width: 40px; height: 40px; }
+    .guide-text small { display: none; }
+    .guide-text strong { font-size: .875rem; }
     .category-tabs button { padding: 9px 14px; }
     .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about { padding-block: 30px; }
@@ -423,7 +451,7 @@ h4 { font-size: 17px; font-weight: 600; }
     html { scroll-behavior: auto; }
     .surname::after { animation: none; }
     .js :is(.slider-wrapper, .category-track), .js .nav-links::after { transition: none; }
-    .shortcut-card, .case-card { transition: none; }
+    .shortcut-card, .case-card, .guide-icon, .project-guide ol::after { transition: none; }
     .case-card:hover { transform: none; }
     .tool-group, .tool-toggle-arrow::before, .js .tool-preview,
     .js .tool-group-panel, .js .tool-group-panel .tool-card { transition: none; }
