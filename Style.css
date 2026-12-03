@@ -316,6 +316,9 @@ html:not(.js) .timeline-stop::before, .timeline-stop.is-reached::before { border
 .timeline-stop h3 { margin: 2px 0 6px; font-size: 1.0625rem; line-height: 1.35; }
 .timeline-stop p { margin-bottom: 10px; }
 .timeline-stop p:last-child { margin-bottom: 0; }
+@media(prefers-reduced-motion:reduce) {
+    .timeline::after, .timeline-stop::before { transition: none; }
+}
 .skills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
 .about { row-gap: 20px; }
 .about > .references { grid-column: 2; }
@@ -502,7 +505,7 @@ html:not(.js) .timeline-stop::before, .timeline-stop.is-reached::before { border
 @media(prefers-reduced-motion:reduce) {
     html { scroll-behavior: auto; }
     .surname::after { animation: none; }
-    .js .slider-wrapper, .js .nav-links::after, .timeline::after, .timeline-stop::before { transition: none; }
+    .js .slider-wrapper, .js .nav-links::after { transition: none; }
     .shortcut-card, .case-card, .guide-icon, .project-guide ol::after, .project-guide::after { transition: none; }
     .case-card:hover { transform: none; }
     .tool-group, .tool-toggle-arrow::before, .js .tool-preview,
