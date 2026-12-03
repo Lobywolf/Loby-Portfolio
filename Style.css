@@ -118,6 +118,7 @@ h2 { font-size: 32px; line-height: 1.2; letter-spacing: -.9px; margin-top: 10px;
 .projects > h2 { margin-bottom: 22px; }
 /* Guía lateral: recorrido entre Destacados y Todos los proyectos */
 .projects-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+.case-studies[hidden] + .projects-layout { margin-top: 0; padding-top: 0; border-top: 0; }
 .project-guide { position: sticky; top: calc(var(--header-h, 70px) + 24px); z-index: 2; }
 .project-guide ol { position: relative; display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
 .project-guide ol::before, .project-guide ol::after { content: ''; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: var(--line); }
