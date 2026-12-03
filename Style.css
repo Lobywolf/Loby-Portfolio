@@ -99,9 +99,8 @@ header nav { max-width: 1200px; margin: auto; padding: 12px 48px; display: flex;
 .companies { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
 .companies h2 { margin-bottom: 14px; }
 .company-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.company-list li { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.company-list strong { font-size: 1.25rem; font-weight: 750; letter-spacing: -.4px; line-height: 1.3; }
-.company-list span { color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.company-list li { display: grid; place-items: center; min-height: 92px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.company-list img { display: block; width: auto; max-width: 100%; height: var(--logo-h, 32px); object-fit: contain; filter: brightness(0) invert(1); opacity: .88; }
 .work-shortcuts { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
 .work-shortcuts h2 { margin: 0 0 16px; font-size: 1.5rem; }
 .shortcut-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -484,8 +483,8 @@ h4 { font-size: 17px; font-weight: 600; }
     .hero h1 { max-width: 400px; font-size: clamp(30px, 8vw, 39px); overflow-wrap: anywhere; }
     .hero-copy > p { max-width: 410px; }
     .companies, .work-shortcuts { margin-top: 25px; }
-    .company-list li { padding: 12px 14px; }
-    .company-list strong { font-size: 1.0625rem; }
+    .company-list li { min-height: 76px; padding: 12px; }
+    .company-list img { height: calc(var(--logo-h, 32px) * .85); }
     .shortcut-grid, .tool-grid { grid-template-columns: 1fr; }
     .shortcut-featured { grid-column: auto; }
     .hero-actions { gap: 10px; }
