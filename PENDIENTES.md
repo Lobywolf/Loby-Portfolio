@@ -8,7 +8,6 @@
   - [ ] Guardar las imágenes en `img/casos/` en formato .webp.
   - [ ] Opcional: un tercer caso (por ejemplo, el sitio de JEMO o el Shopify y sistema de cotizaciones de PTJ).
 - [ ] **Testimonios**: pedir 1 o 2 frases cortas a jefaturas o clientes (por ejemplo, a Carolina Riquelme) y agregarlas al sitio.
-- [ ] **Referencias**: averiguar el nombre del subgerente de Torre de Control de Falabella. Después, en `index.html` (sección "Referencias"), reemplazar "Nombre pendiente" y quitar el atributo `hidden` de esa tarjeta.
 - [ ] **Herramientas**: completar la info que falta en algunas tarjetas (nivel o años). Decidir si Pixabay y Pinterest siguen en la lista o se quitan.
 
 ## Archivos
@@ -16,6 +15,7 @@
   `<link rel="icon" href="img/favicon.svg" type="image/svg+xml">` y `<link rel="apple-touch-icon" href="img/apple-touch-icon.png">`.
 
 ## Hecho
+- Referencias del sitio iguales a las del CV: Carolina Riquelme (PTJ), Slawnik Mundo, Gustavo Chinchón y Patricio González (Falabella.com).
 - CV actualizado en `docs/CV-Franco-Caro-Lobos.pdf`, conectado al botón "Descargar CV". Para cambiarlo, edita `cv/cv.html` y regenera el PDF con `node cv/exportar.js`.
 - Imágenes de JEMO (solo material público): manuales, brochures, portafolio LATAM, fichas, pendones, letrero FRIL y webinars, en `img/proyectos/`. Quedan fuera a propósito los planos internos, la credencial y las tarjetas con datos personales.
 - Tarjeta para compartir el enlace (Open Graph): `img/og-portafolio.jpg`, 1200×630. Si cambias la foto o el texto, vuelve a exportarla con ese mismo nombre. Para ver cómo queda en LinkedIn: https://www.linkedin.com/post-inspector/
