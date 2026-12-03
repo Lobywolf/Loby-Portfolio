@@ -458,3 +458,30 @@ if (timeline) {
     window.addEventListener('hashchange', requestTimeline);
     updateTimeline();
 }
+
+// Tema claro / oscuro: se guarda la elección del visitante
+(() => {
+    const root = document.documentElement;
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const apply = (theme) => {
+        const light = theme === 'light';
+        if (light) root.dataset.theme = 'light';
+        else delete root.dataset.theme;
+        if (themeColor) themeColor.content = light ? '#ffffff' : '#050916';
+        toggles.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(light));
+            const text = light ? 'Modo oscuro' : 'Modo claro';
+            const label = btn.querySelector('.theme-toggle-label');
+            if (label) label.textContent = text;
+            else btn.setAttribute('aria-label', 'Activar ' + text.toLowerCase());
+        });
+    };
+    apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+    toggles.forEach((btn) => btn.addEventListener('click', () => {
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        apply(next);
+        try { localStorage.setItem('loby-theme', next); } catch (e) { /* sin almacenamiento */ }
+    }));
+    document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();
