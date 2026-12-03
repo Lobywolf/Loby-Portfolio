@@ -421,3 +421,23 @@ if ('ResizeObserver' in window) {
 }
 // Las fuentes y las imágenes pueden cambiar la altura después del primer render.
 window.addEventListener('load', updateLayout);
+
+// Línea de tiempo de "Sobre mí": se llena a medida que se baja.
+const timeline = document.querySelector('.timeline');
+if (timeline) {
+    const stops = [...timeline.querySelectorAll('.timeline-stop')];
+    let timelineFrame;
+    const updateTimeline = () => {
+        timelineFrame = undefined;
+        const anchor = window.innerHeight * .6;
+        const box = timeline.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (anchor - box.top) / box.height));
+        timeline.style.setProperty('--timeline-progress', progress.toFixed(3));
+        stops.forEach(stop => stop.classList.toggle('is-reached', stop.getBoundingClientRect().top + 12 <= anchor));
+    };
+    const requestTimeline = () => { timelineFrame ??= requestAnimationFrame(updateTimeline); };
+    window.addEventListener('scroll', requestTimeline, { passive: true });
+    window.addEventListener('resize', requestTimeline);
+    window.addEventListener('hashchange', requestTimeline);
+    updateTimeline();
+}
