@@ -4,10 +4,6 @@ const wrapper = document.querySelector('.slider-wrapper');
 const navLinks = document.querySelector('.nav-links');
 const mainLinks = [...navLinks.querySelectorAll('a')];
 const screenArrows = [...document.querySelectorAll('[data-screen-step]')];
-const categoryTrack = document.querySelector('.category-track');
-const categoryButtons = [...document.querySelectorAll('[data-category]')];
-const categoryPanels = [...document.querySelectorAll('.category')];
-const projectSubtabs = [...document.querySelectorAll('.category-subtabs')];
 const experienceLabels = document.querySelectorAll('[data-experience-since]');
 const previousProjectRoutes = new Map([
     ['jemo', 'jemo-1'],
@@ -21,7 +17,7 @@ const guideSections = guideStops.map(stop => document.getElementById(stop.hash.s
 const mobileLayout = window.matchMedia('(max-width: 760px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let currentScreen = 'inicio';
-let currentCategory = 0;
+let activeGuideStop = -1;
 let cancelHomeScroll;
 
 function updateToolExperience() {
@@ -42,7 +38,6 @@ function updateToolExperience() {
 }
 
 function adjustSliderHeight() {
-    categoryTrack.style.height = `${categoryPanels[currentCategory].offsetHeight}px`;
     const panel = document.getElementById(currentScreen);
     wrapper.style.height = `${panel.offsetHeight}px`;
 }
@@ -58,15 +53,59 @@ function alignNavIndicator() {
 function updateProjectGuide() {
     if (currentScreen !== 'proyectos') return;
     const anchor = header.offsetHeight + window.innerHeight * .35;
-    const [first, last] = guideSections.map(section => section.getBoundingClientRect().top);
+    const tops = guideSections.map(section => section.getBoundingClientRect().top);
+    const last = tops.length - 1;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    const progress = atBottom ? 1 : Math.max(0, Math.min(1, (anchor - first) / (last - first)));
-    const active = progress >= 1 ? guideStops.length - 1 : 0;
+    let active = 0;
+    tops.forEach((top, index) => {
+        if (top <= anchor) active = index;
+    });
+    if (atBottom) active = last;
+    const step = active < last ? Math.max(0, Math.min(1, (anchor - tops[active]) / (tops[active + 1] - tops[active]))) : 0;
+    const progress = atBottom ? 1 : Math.max(0, Math.min(1, (active + (tops[0] <= anchor ? step : 0)) / last));
+    projectGuide.style.setProperty('--guide-progress', progress.toFixed(3));
+    if (active === activeGuideStop) return;
+    activeGuideStop = active;
     guideStops.forEach((stop, index) => {
         if (index === active) stop.setAttribute('aria-current', 'location');
         else stop.removeAttribute('aria-current');
     });
-    projectGuide.style.setProperty('--guide-progress', progress.toFixed(3));
+    // En celular la guía es una barra horizontal: deja visible el área activa.
+    if (mobileLayout.matches) {
+        const list = projectGuide.querySelector('ol');
+        const item = guideStops[active].parentElement;
+        list.scrollTo({
+            left: item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2,
+            behavior: reducedMotion.matches ? 'instant' : 'smooth',
+        });
+    }
+}
+
+// Cada área tiene un riel horizontal con el resto de sus proyectos.
+function setupProjectRail(rail) {
+    const buttons = [...document.querySelectorAll(`[aria-controls="${rail.id}"][data-rail-step]`)];
+    const cards = [...rail.children];
+    function updateButtons() {
+        const max = rail.scrollWidth - rail.clientWidth - 2;
+        buttons.forEach(button => {
+            const step = Number(button.dataset.railStep);
+            button.disabled = step < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max;
+        });
+        rail.closest('.area-more').classList.toggle('rail-static', max <= 0);
+    }
+    function move(step) {
+        const width = cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0);
+        rail.scrollBy({ left: step * width, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => move(Number(button.dataset.railStep))));
+    rail.addEventListener('keydown', event => {
+        if (event.target !== rail || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        move(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    rail.addEventListener('scroll', updateButtons, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(updateButtons).observe(rail);
+    updateButtons();
 }
 
 function countGuideItems() {
@@ -88,21 +127,6 @@ function updateLayout() {
     adjustSliderHeight();
     alignNavIndicator();
     updateProjectGuide();
-}
-
-function selectCategory(id) {
-    currentCategory = categoryPanels.findIndex(panel => panel.id === id);
-    categoryTrack.style.transform = `translateX(-${currentCategory * 100}%)`;
-    categoryButtons.forEach(button => {
-        const selected = button.dataset.category === id;
-        button.setAttribute('aria-selected', String(selected));
-        button.tabIndex = selected ? 0 : -1;
-    });
-    categoryPanels.forEach(panel => {
-        const active = panel.id === id;
-        panel.inert = !active;
-        panel.setAttribute('aria-hidden', String(!active));
-    });
 }
 
 function showScreen(id, resetScroll = true) {
@@ -132,30 +156,19 @@ function showScreen(id, resetScroll = true) {
     if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function selectProjectSubpanel(tablist, id) {
-    tablist.querySelectorAll('[role="tab"]').forEach(button => {
-        const panelId = button.getAttribute('aria-controls');
-        const selected = panelId === id;
-        button.setAttribute('aria-selected', String(selected));
-        button.tabIndex = selected ? 0 : -1;
-        document.getElementById(panelId).hidden = !selected;
-    });
-}
-
 function followRoute() {
     cancelHomeScroll?.();
     const id = window.location.hash.slice(1) || 'inicio';
     if (screens.includes(id)) return showScreen(id);
     const projectId = previousProjectRoutes.get(id) ?? id.replace(/^(jemo|ptj|ppe)-area-([1-4])$/, '$1-$2');
     const target = document.getElementById(projectId);
-    const category = target?.closest('.category');
-    if (category) {
-        const subpanel = target.closest('.category-subpanel');
-        if (subpanel) selectProjectSubpanel(category.querySelector('.category-subtabs'), subpanel.id);
-        selectCategory(category.id);
+    const card = target?.closest('.area-rail > .media-slot');
+    if (card) {
+        // Un proyecto dentro del riel: baja hasta su área y lo deja a la vista.
         showScreen('proyectos', false);
-        const top = window.scrollY + target.getBoundingClientRect().top;
-        window.scrollTo({ top: top - header.offsetHeight - 16, behavior: 'instant' });
+        const rail = card.parentElement;
+        rail.scrollTo({ left: card.offsetLeft - rail.offsetLeft, behavior: 'instant' });
+        scrollToSection(card.closest('.area'));
         return;
     }
     const panel = target?.closest('.tab-panel');
@@ -193,7 +206,7 @@ function setupTouchNavigation() {
     slider.addEventListener('touchstart', event => {
         clearGesture();
         if (!mobileLayout.matches || event.touches.length !== 1) return;
-        if (event.target.closest('.project-carousel')) return;
+        if (event.target.closest('.project-carousel, .area-rail, .project-guide')) return;
         const touch = event.touches[0];
         // Leave the edges available for the browser's back and forward gestures.
         if (touch.clientX < 24 || touch.clientX > document.documentElement.clientWidth - 24) return;
@@ -345,43 +358,7 @@ function returnHome(target) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Flechas, Inicio y Fin para recorrer las pestañas con teclado.
-function setupKeyboard(tablist) {
-    tablist.addEventListener('keydown', event => {
-        const buttons = [...tablist.querySelectorAll('[role="tab"]')];
-        const index = buttons.indexOf(document.activeElement);
-        if (index < 0) return;
-        let next;
-        if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
-        if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
-        if (event.key === 'Home') next = 0;
-        if (event.key === 'End') next = buttons.length - 1;
-        if (next === undefined) return;
-        event.preventDefault();
-        buttons[next].focus();
-        buttons[next].click();
-    });
-}
-
-categoryButtons.forEach(button => button.addEventListener('click', () => {
-    cancelHomeScroll?.();
-    const id = button.dataset.category;
-    selectCategory(id);
-    history.replaceState(null, '', `#${id}`);
-    adjustSliderHeight();
-}));
-setupKeyboard(document.querySelector('.category-tabs'));
-projectSubtabs.forEach(tablist => {
-    const activeButton = tablist.querySelector('[aria-selected="true"]');
-    selectProjectSubpanel(tablist, activeButton.getAttribute('aria-controls'));
-    setupKeyboard(tablist);
-    tablist.querySelectorAll('[role="tab"]').forEach(button => button.addEventListener('click', () => {
-        const id = button.getAttribute('aria-controls');
-        selectProjectSubpanel(tablist, id);
-        history.replaceState(null, '', `#${id}`);
-        adjustSliderHeight();
-    }));
-});
+document.querySelectorAll('.area-rail').forEach(setupProjectRail);
 setupTouchNavigation();
 document.querySelectorAll('.tool-group-toggle').forEach(button => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
@@ -425,7 +402,6 @@ window.addEventListener('scroll', () => {
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) updateToolExperience();
 });
-selectCategory(categoryButtons[0].dataset.category);
 document.documentElement.classList.add('js');
 followRoute();
 window.addEventListener('hashchange', followRoute);
@@ -434,7 +410,6 @@ window.addEventListener('resize', updateLayout);
 if ('ResizeObserver' in window) {
     const resizeObserver = new ResizeObserver(updateLayout);
     screens.forEach(id => resizeObserver.observe(document.getElementById(id)));
-    categoryPanels.forEach(panel => resizeObserver.observe(panel));
     mainLinks.forEach(link => resizeObserver.observe(link));
 }
 // Las fuentes y las imágenes pueden cambiar la altura después del primer render.
