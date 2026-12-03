@@ -123,7 +123,7 @@ function scrollToSection(target) {
 }
 
 function updateLayout() {
-    document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+    document.documentElement.style.setProperty('--header-h', `${header.getBoundingClientRect().height}px`);
     adjustSliderHeight();
     alignNavIndicator();
     updateProjectGuide();
