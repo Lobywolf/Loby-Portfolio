@@ -156,6 +156,15 @@ function showScreen(id, resetScroll = true) {
     if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+function showScreenAt(screen, section) {
+    // Sin animar la altura: si se anima, el scroll queda cortado en el alto
+    // de la pantalla anterior y no llega a la sección.
+    wrapper.style.transitionProperty = 'transform';
+    showScreen(screen, false);
+    scrollToSection(section);
+    requestAnimationFrame(() => wrapper.style.removeProperty('transition-property'));
+}
+
 function followRoute() {
     cancelHomeScroll?.();
     const id = window.location.hash.slice(1) || 'inicio';
@@ -165,16 +174,14 @@ function followRoute() {
     const card = target?.closest('.area-rail > .media-slot');
     if (card) {
         // Un proyecto dentro del riel: baja hasta su área y lo deja a la vista.
-        showScreen('proyectos', false);
         const rail = card.parentElement;
         rail.scrollTo({ left: card.offsetLeft - rail.offsetLeft, behavior: 'instant' });
-        scrollToSection(card.closest('.area'));
+        showScreenAt('proyectos', card.closest('.area'));
         return;
     }
     const panel = target?.closest('.tab-panel');
     if (panel) {
-        showScreen(panel.id, false);
-        scrollToSection(target);
+        showScreenAt(panel.id, target);
         return;
     }
     showScreen(currentScreen, false);
