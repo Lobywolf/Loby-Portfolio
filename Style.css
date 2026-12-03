@@ -108,12 +108,14 @@ header nav { max-width: 1200px; margin: auto; padding: 12px 48px; display: flex;
 .skill-grid strong, .skill-grid small { display: block; }
 .skill-grid strong { font-size: 1rem; line-height: 1.35; }
 .skill-grid small { margin-top: 4px; color: var(--muted); font-size: .875rem; line-height: 1.4; }
-.area-shortcuts { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; }
-.area-shortcuts h3 { margin: 0; color: var(--muted); font-size: .9375rem; font-weight: 600; }
-.area-shortcuts ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.area-shortcuts a { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); transition: border-color .2s, color .2s, background-color .2s; }
-.area-shortcuts a:hover, .area-shortcuts a:focus-visible { border-color: var(--accent); background-color: var(--soft); color: var(--accent); }
-.area-shortcuts .interface-icon { width: 22px; height: 22px; }
+.tool-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; }
+.tool-strip h3 { margin: 0; color: var(--muted); font-size: .9375rem; font-weight: 600; }
+.tool-strip ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tool-strip .icon-tile { width: 3rem; height: 3rem; border-radius: 12px; }
+.tool-strip .figma-logo { width: 1.75rem; height: 1.75rem; }
+.tool-strip-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tool-strip-link:hover, .tool-strip-link:focus-visible { text-decoration: underline; }
+.tool-strip-link .interface-icon { width: 16px; height: 16px; }
 .hero-visual { position: relative; min-height: 395px; display: grid; place-items: center; isolation: isolate; }
 .hero-visual::before { content: ''; position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg, #8149e9, #4031a9 60%, #18234a); box-shadow: 0 0 100px #7039e625; z-index: -1; }
 .hero-visual::after { content: ''; position: absolute; right: 0; top: 12px; width: 65px; height: 65px; background: radial-gradient(#9275df88 1px, transparent 1px); background-size: 10px 10px; z-index: -1; }
@@ -487,8 +489,8 @@ h4 { font-size: 17px; font-weight: 600; }
     .company-list li { min-height: 76px; padding: 12px; }
     .company-list img { height: calc(var(--logo-h, 32px) * .85); }
     .skill-grid, .tool-grid { grid-template-columns: 1fr; }
-    .area-shortcuts ul { gap: 8px; }
-    .area-shortcuts a { width: 48px; height: 48px; }
+    .tool-strip ul { gap: 8px; }
+    .tool-strip .icon-tile { width: 2.75rem; height: 2.75rem; }
     .hero-actions { gap: 10px; }
     .btn { padding-inline: 18px; flex: 1 1 auto; }
     .tool-group-toggle { flex-wrap: wrap; padding: 12px; }
@@ -500,7 +502,7 @@ h4 { font-size: 17px; font-weight: 600; }
     html { scroll-behavior: auto; }
     .surname::after { animation: none; }
     .js .slider-wrapper, .js .nav-links::after { transition: none; }
-    .area-shortcuts a, .case-card, .guide-icon, .project-guide ol::after, .project-guide::after { transition: none; }
+    .case-card, .guide-icon, .project-guide ol::after, .project-guide::after { transition: none; }
     .case-card:hover { transform: none; }
     .tool-group, .tool-toggle-arrow::before, .js .tool-preview,
     .js .tool-group-panel, .js .tool-group-panel .tool-card { transition: none; }
