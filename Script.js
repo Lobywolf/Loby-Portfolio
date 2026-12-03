@@ -367,14 +367,30 @@ function returnHome(target) {
 
 document.querySelectorAll('.area-rail').forEach(setupProjectRail);
 setupTouchNavigation();
-document.querySelectorAll('.tool-group-toggle').forEach(button => {
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    const setExpanded = expanded => {
-        button.setAttribute('aria-expanded', String(expanded));
-        panel.inert = !expanded;
-    };
-    setExpanded(false);
-    button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') === 'false'));
+const toolToggles = [...document.querySelectorAll('.tool-group-toggle')];
+const setToolGroupExpanded = (button, expanded) => {
+    button.setAttribute('aria-expanded', String(expanded));
+    document.getElementById(button.getAttribute('aria-controls')).inert = !expanded;
+};
+toolToggles.forEach(button => {
+    setToolGroupExpanded(button, false);
+    button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'false';
+        setToolGroupExpanded(button, expanded);
+        if (!expanded || !mobileLayout.matches) return;
+        // En celular solo queda abierta una categoría a la vez.
+        toolToggles.forEach(other => {
+            if (other !== button) setToolGroupExpanded(other, false);
+        });
+        // Al cerrarse una categoría de arriba, la abierta sube: se deja a la vista.
+        window.setTimeout(() => {
+            const top = button.getBoundingClientRect().top;
+            const minTop = header.offsetHeight + 12;
+            if (top < minTop || top > window.innerHeight * .6) {
+                window.scrollTo({ top: window.scrollY + top - minTop, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+            }
+        }, reducedMotion.matches ? 0 : 460);
+    });
 });
 document.querySelectorAll('.project-carousel').forEach(setupProjectCarousel);
 screenArrows.forEach(button => button.addEventListener('click', () => {
