@@ -32,7 +32,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .skip-link:focus { top: 12px; }
 header { position: sticky; top: 0; background: #050916ed; border-bottom: 1px solid #ffffff09; backdrop-filter: blur(16px); z-index: 10; }
 header nav { max-width: 1200px; margin: auto; padding: 12px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.logo { font-weight: 750; font-size: 23px; text-decoration: none; letter-spacing: -.8px; }
+.logo { white-space: nowrap; font-weight: 750; font-size: 23px; text-decoration: none; letter-spacing: -.8px; }
 .logo::before { content: '✦'; content: '✦' / ''; color: var(--accent); margin-right: 10px; font-size: 24px; }
 .logo span { color: var(--accent); }
 .nav-links { position: relative; display: flex; gap: 28px; }
@@ -445,7 +445,7 @@ h4 { font-size: 17px; font-weight: 600; }
     .projects > h2 { font-size: 28px; }
     .projects-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .projects-layout { margin-top: 28px; padding-top: 0; border-top: 0; }
-    .project-guide { top: var(--header-h, 60px); margin-inline: -24px; padding-block: 8px; background: var(--bg); }
+    .project-guide { top: calc(var(--header-h, 60px) - 1px); margin-inline: -24px; padding-block: 8px; background: var(--bg); }
     .project-guide ol { display: flex; gap: 8px; padding-inline: 24px; overflow-x: auto; scrollbar-width: none; }
     .project-guide ol::-webkit-scrollbar { display: none; }
     .project-guide li { flex: none; }
@@ -486,6 +486,12 @@ h4 { font-size: 17px; font-weight: 600; }
     .js .tool-preview { order: 3; flex-basis: 100%; max-inline-size: none; justify-content: flex-start; padding-left: calc(2.5rem + 12px); }
     .js .tool-group-toggle[aria-expanded="true"] .tool-preview { display: none; }
     .footer-content { align-items: flex-start; flex-direction: column; }
+}
+@media(max-width:360px) {
+    header nav { padding-inline: 14px; gap: 8px; }
+    .logo { font-size: 16px; }
+    .logo::before { display: none; }
+    .contact-icon { width: 38px; height: 38px; }
 }
 @media(prefers-reduced-motion:reduce) {
     html { scroll-behavior: auto; }
