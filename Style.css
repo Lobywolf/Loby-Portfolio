@@ -96,18 +96,26 @@ header nav { max-width: 1200px; margin: auto; padding: 12px 48px; display: flex;
 .icon-tile { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid #b09aff35; border-radius: 9px; color: var(--accent); background: #b09aff10; }
 .logo-tile { border-color: transparent; background: #f5f5fa; }
 .logo-tile img { display: block; width: 1.75rem; height: 1.75rem; object-fit: contain; }
-.work-shortcuts { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
-.work-shortcuts h2 { margin: 0 0 16px; font-size: 1.5rem; }
-.shortcut-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.shortcut-card { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid var(--line); border-radius: 9px; text-decoration: none; background: var(--surface); transition: border-color .2s, background-color .2s; }
-@media (hover: hover) {
-    .shortcut-card:hover { border-color: var(--accent); background-color: var(--soft); }
-}
-.shortcut-card:focus-visible { border-color: var(--accent); background-color: var(--soft); }
-.shortcut-card strong, .shortcut-card small { display: block; }
-.shortcut-card strong { font-size: 1rem; line-height: 1.35; }
-.shortcut-card small { margin-top: 4px; color: var(--muted); font-size: .875rem; line-height: 1.4; }
-.shortcut-featured { grid-column: span 2; border-color: #b09aff66; background-image: linear-gradient(135deg, #8752ed29, transparent 80%); }
+.companies { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.companies h2 { margin-bottom: 14px; }
+.company-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.company-list li { display: grid; place-items: center; min-height: 92px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.company-list img { display: block; width: auto; max-width: 100%; height: var(--logo-h, 32px); object-fit: contain; filter: brightness(0) invert(1); opacity: .88; }
+.skills-home { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.skills-home h2 { margin: 0 0 16px; font-size: 1.5rem; }
+.skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.skill-grid li { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.skill-grid strong, .skill-grid small { display: block; }
+.skill-grid strong { font-size: 1rem; line-height: 1.35; }
+.skill-grid small { margin-top: 4px; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.tool-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; }
+.tool-strip h3 { margin: 0; color: var(--muted); font-size: .9375rem; font-weight: 600; }
+.tool-strip ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tool-strip .icon-tile { width: 3rem; height: 3rem; border-radius: 12px; }
+.tool-strip .figma-logo { width: 1.75rem; height: 1.75rem; }
+.tool-strip-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tool-strip-link:hover, .tool-strip-link:focus-visible { text-decoration: underline; }
+.tool-strip-link .interface-icon { width: 16px; height: 16px; }
 .hero-visual { position: relative; min-height: 395px; display: grid; place-items: center; isolation: isolate; }
 .hero-visual::before { content: ''; position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg, #8149e9, #4031a9 60%, #18234a); box-shadow: 0 0 100px #7039e625; z-index: -1; }
 .hero-visual::after { content: ''; position: absolute; right: 0; top: 12px; width: 65px; height: 65px; background: radial-gradient(#9275df88 1px, transparent 1px); background-size: 10px 10px; z-index: -1; }
@@ -383,7 +391,7 @@ h4 { font-size: 17px; font-weight: 600; }
 @media(max-width:900px) {
     .hero-layout { gap: 22px; }
     .hero-visual { min-height: 350px; }
-    .shortcut-grid, .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skill-grid, .tool-grid, .company-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media(max-width:760px) {
     .case-grid, .case-gallery { grid-template-columns: 1fr; }
@@ -477,9 +485,12 @@ h4 { font-size: 17px; font-weight: 600; }
     .portrait-frame { width: min(78%, 230px); }
     .hero h1 { max-width: 400px; font-size: clamp(30px, 8vw, 39px); overflow-wrap: anywhere; }
     .hero-copy > p { max-width: 410px; }
-    .work-shortcuts { margin-top: 25px; }
-    .shortcut-grid, .tool-grid { grid-template-columns: 1fr; }
-    .shortcut-featured { grid-column: auto; }
+    .companies, .skills-home { margin-top: 25px; }
+    .company-list li { min-height: 76px; padding: 12px; }
+    .company-list img { height: calc(var(--logo-h, 32px) * .85); }
+    .skill-grid, .tool-grid { grid-template-columns: 1fr; }
+    .tool-strip ul { gap: 8px; }
+    .tool-strip .icon-tile { width: 2.75rem; height: 2.75rem; }
     .hero-actions { gap: 10px; }
     .btn { padding-inline: 18px; flex: 1 1 auto; }
     .tool-group-toggle { flex-wrap: wrap; padding: 12px; }
@@ -497,7 +508,7 @@ h4 { font-size: 17px; font-weight: 600; }
     html { scroll-behavior: auto; }
     .surname::after { animation: none; }
     .js .slider-wrapper, .js .nav-links::after { transition: none; }
-    .shortcut-card, .case-card, .guide-icon, .project-guide ol::after, .project-guide::after { transition: none; }
+    .case-card, .guide-icon, .project-guide ol::after, .project-guide::after { transition: none; }
     .case-card:hover { transform: none; }
     .tool-group, .tool-toggle-arrow::before, .js .tool-preview,
     .js .tool-group-panel, .js .tool-group-panel .tool-card { transition: none; }
