@@ -433,6 +433,7 @@ if (timeline) {
         const box = timeline.getBoundingClientRect();
         const progress = Math.min(1, Math.max(0, (anchor - box.top) / box.height));
         timeline.style.setProperty('--timeline-progress', progress.toFixed(3));
+        timeline.classList.toggle('is-idle', progress <= 0 || progress >= 1);
         stops.forEach(stop => stop.classList.toggle('is-reached', stop.getBoundingClientRect().top + 12 <= anchor));
     };
     const requestTimeline = () => { timelineFrame ??= requestAnimationFrame(updateTimeline); };
