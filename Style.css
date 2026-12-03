@@ -348,6 +348,7 @@ html:not(.js) .timeline-tip { display: none; }
     .timeline-node .interface-icon { width: 17px; height: 17px; }
     .timeline-card { padding: 16px; }
     .timeline-year { font-size: 1.25rem; }
+    .timeline-logos { order: 3; flex-basis: 100%; margin-left: 0; }
 }
 @media(prefers-reduced-motion:reduce) {
     .timeline::after, .timeline-tip, .timeline-node, .timeline-card { transition: none; }
