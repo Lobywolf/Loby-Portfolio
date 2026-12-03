@@ -35,6 +35,7 @@ jobs:
           cp index.html Style.css Script.js public/
           cp -R casos public/
           cp -R img public/
+          cp -R docs public/
       - name: Subir el sitio
         uses: actions/upload-pages-artifact@v4
         with:

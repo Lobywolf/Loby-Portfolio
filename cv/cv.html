@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV Franco Caro Lobos</title>
+<!-- Fuente del CV. Para regenerar el PDF: node cv/exportar.js -->
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink: #151a2d; --muted: #5a6178; --accent: #6d4ee0; --dark: #0c1224; --dark-ink: #f3f3fc; --dark-muted: #aeb5cc; --line: #e3e5ee; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Inter, 'Segoe UI', Arial, sans-serif; color: var(--ink); font-size: 8.6pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 68mm 1fr; overflow: hidden; }
+aside { background: var(--dark); color: var(--dark-ink); padding: 11mm 6mm 9mm 8mm; display: flex; flex-direction: column; gap: 4.6mm; }
+main { padding: 13mm 11mm 10mm 9mm; display: flex; flex-direction: column; gap: 5.5mm; }
+.photo { width: 28mm; height: 28mm; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 2px solid #b09aff; }
+h1 { margin: 3.5mm 0 1mm; font-size: 19pt; line-height: 1.05; letter-spacing: -.4pt; font-weight: 750; }
+.role { color: #b09aff; font-weight: 600; font-size: 9.5pt; }
+h2 { margin: 0 0 2.2mm; font-size: 8pt; letter-spacing: 1.4pt; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+aside h2 { color: #b09aff; }
+aside p { margin: 0; color: var(--dark-muted); }
+aside strong { color: var(--dark-ink); font-weight: 600; }
+ul { margin: 0; padding: 0; list-style: none; }
+.contact li { display: flex; flex-direction: column; margin-bottom: 1.2mm; }
+.contact span { font-size: 7pt; color: var(--dark-muted); text-transform: uppercase; letter-spacing: .8pt; }
+.contact a { color: var(--dark-ink); text-decoration: none; white-space: nowrap; font-size: 8pt; }
+.tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3mm 1.5mm; }
+.tools li { display: flex; align-items: center; gap: 1.5mm; color: var(--dark-ink); font-size: 7.6pt; white-space: nowrap; }
+.tools img { width: 4.4mm; height: 4.4mm; border-radius: 1.2mm; background: #f5f5fa; padding: .5mm; }
+.chips { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+.chips li { padding: .7mm 2mm; border: 1px solid #b09aff55; border-radius: 1mm; color: #d6cbfb; font-size: 7.6pt; }
+.job { margin-bottom: 3.6mm; }
+.job:last-child { margin-bottom: 0; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.job h3 { margin: 0; font-size: 10pt; font-weight: 700; }
+.dates { flex: none; color: var(--muted); font-size: 7.6pt; font-variant-numeric: tabular-nums; }
+.job-role { color: var(--accent); font-weight: 600; margin-bottom: .8mm; }
+.job p { margin: 0; color: var(--muted); }
+.job ul { margin-top: .8mm; }
+.job li { position: relative; padding-left: 3mm; color: #33394f; margin-bottom: .5mm; }
+.job li::before { content: ''; position: absolute; left: .4mm; top: 1.75mm; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--accent); }
+b { font-weight: 650; color: var(--ink); }
+section + section { border-top: 1px solid var(--line); padding-top: 4.5mm; }
+.earlier .job { margin-bottom: 2.4mm; }
+.refs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2mm 5mm; }
+.refs strong { display: block; font-size: 9pt; }
+.refs span { color: var(--muted); }
+.note { margin-top: 2mm; color: var(--muted); font-size: 7.6pt; }
+</style>
+</head>
+<body>
+<div class="page">
+<aside>
+<div>
+<img class="photo" src="../img/retrato-franco-640.webp" alt="">
+<h1>Franco<br>Caro Lobos</h1>
+<div class="role">Diseñador en Comunicación Visual</div>
+</div>
+<div>
+<h2>Contacto</h2>
+<ul class="contact">
+<li><span>Correo</span><a href="mailto:francocarolobos92@gmail.com">francocarolobos92@gmail.com</a></li>
+<li><span>Teléfono</span><a href="tel:+56993893939">+56 9 9389 3939</a></li>
+<li><span>Ubicación</span>Lo Prado, Santiago</li>
+<li><span>Portafolio</span><a href="https://lobywolf.github.io/Loby-Portfolio/">lobywolf.github.io/Loby-Portfolio</a></li>
+<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/francocarolobosdise%C3%B1o/">linkedin.com/in/francocarolobosdiseño</a></li>
+</ul>
+</div>
+<div>
+<h2>Perfil</h2>
+<p>Diseñador en Comunicación Visual con experiencia desde 2021 en <strong>identidad de marca</strong>, <strong>diseño editorial</strong>, <strong>UX/UI</strong> y <strong>comunicación digital</strong>. Ordeno información técnica y comercial para que sea clara, consistente y fácil de usar.</p>
+</div>
+<div>
+<h2>Programas</h2>
+<ul class="tools">
+<li><img src="../img/iconos/photoshop.webp" alt="">Photoshop</li>
+<li><img src="../img/iconos/illustrator.webp" alt="">Illustrator</li>
+<li><img src="../img/iconos/indesign.webp" alt="">InDesign</li>
+<li><img src="../img/iconos/premiere-pro.webp" alt="">Premiere Pro</li>
+<li><img src="../img/iconos/after-effects.webp" alt="">After Effects</li>
+<li><img src="figma.svg" alt="" style="object-fit:contain">Figma</li>
+<li><img src="../img/iconos/mailchimp.webp" alt="">Mailchimp</li>
+<li><img src="../img/iconos/meta-business-suite.webp" alt="">Meta Suite</li>
+<li><img src="../img/iconos/google-workspace.webp" alt="">Google Workspace</li>
+<li><img src="../img/iconos/visual-studio-code.webp" alt="">VS Code</li>
+<li><img src="../img/iconos/chatgpt.webp" alt="">ChatGPT</li>
+<li><img src="../img/iconos/claude.webp" alt="">Claude</li>
+</ul>
+<p class="note" style="color:var(--dark-muted)">También Shopify, Cloudflare, Gemini, Copilot y ElevenLabs.</p>
+</div>
+<div>
+<h2>Habilidades</h2>
+<ul class="chips">
+<li>Identidad visual</li><li>Diseño editorial</li><li>UX/UI</li><li>Sistemas de diseño</li><li>Web y Shopify</li><li>Fotografía y video</li><li>Redes sociales</li><li>Eventos</li>
+</ul>
+</div>
+<div>
+<h2>Idiomas</h2>
+<p><strong>Español</strong> nativo · <strong>Inglés</strong> intermedio</p>
+</div>
+</aside>
+<main>
+<section>
+<h2>Experiencia</h2>
+<div class="job">
+<div class="job-head"><h3>PTJ Postes y Torres JEMO · PPE</h3><span class="dates">feb. 2025 – hoy</span></div>
+<div class="job-role">Diseñador gráfico · jornada completa</div>
+<ul>
+<li>Diseñé los <b>manuales de marca de PTJ y PPE</b> para unificar web, redes y comunicaciones.</li>
+<li>Maqueté los <b>brochures 2025-2026</b>, fichas técnicas y el portafolio LATAM de productos.</li>
+<li>Creé el <b>sitio corporativo de JEMO</b> y actualizo las tiendas <b>Shopify</b> de PTJ y PPE.</li>
+<li>Diseño campañas de correo en Mailchimp, comunicados internos y piezas para redes.</li>
+<li>Preparé gráficas y merchandising para un stand en un evento del MOP; hago fotografía y video de productos y proyectos.</li>
+</ul>
+</div>
+<div class="job">
+<div class="job-head"><h3>Falabella.com</h3><span class="dates">sept. 2024 – ene. 2025</span></div>
+<div class="job-role">Diseñador UX/UI · práctica, área logística</div>
+<ul>
+<li>Lideré el rediseño de <b>Academia</b>, la plataforma de capacitación para conductores: <b>redujo el tiempo de capacitación en un 58%</b>, de 1 h 40 min a 40 min.</li>
+<li>Creé un sistema de diseño interno para estandarizar los materiales gráficos del área.</li>
+<li>Diseñé contenido visual para que los protocolos logísticos se entendieran y se aplicaran mejor.</li>
+</ul>
+</div>
+<div class="job">
+<div class="job-head"><h3>Container &amp; Houses</h3><span class="dates">jul. 2023 – may. 2024</span></div>
+<div class="job-role">Community manager</div>
+<p>Contenido para redes sociales y fortalecimiento de la identidad de marca en plataformas digitales.</p>
+</div>
+<div class="job">
+<div class="job-head"><h3>Casas Alvarado</h3><span class="dates">jul. 2022 – ene. 2023</span></div>
+<div class="job-role">Diseñador gráfico independiente</div>
+<p>Contenido gráfico para redes sociales: retoque de productos en Photoshop e información de características y precios.</p>
+</div>
+<div class="job">
+<div class="job-head"><h3>Container World</h3><span class="dates">ene. – may. 2022</span></div>
+<div class="job-role">Diseño de marca</div>
+<p>Diseño del logotipo y construcción de la identidad visual de la empresa.</p>
+</div>
+<div class="job">
+<div class="job-head"><h3>Municipalidad de Melipilla</h3><span class="dates">mar. – dic. 2021</span></div>
+<div class="job-role">Diseñador UX/UI</div>
+<p>Interfaces y prototipo web para promover a productores locales de chicha de Curacaví y conectar a visitantes con ellos.</p>
+</div>
+</section>
+<section>
+<h2>Educación</h2>
+<div class="job">
+<div class="job-head"><h3>Universidad Tecnológica Metropolitana (UTEM)</h3><span class="dates">2018 – 2024</span></div>
+<div class="job-role">Licenciatura en Artes, Ciencias y Tecnologías del Diseño en Comunicación Visual</div>
+<p>Proyecto de título: diseño de una aplicación para personas con trastornos disociativos.</p>
+</div>
+</section>
+<section>
+<h2>Referencias</h2>
+<div class="refs">
+<div><strong>Carolina Riquelme</strong><span>Subgerenta de Ventas y Marketing · PTJ</span></div>
+<div><strong>Slawnik Mundo</strong><span>Jefe de Torre de Control · Falabella.com</span></div>
+<div><strong>Gustavo Chinchón</strong><span>Subgerente de Ruteo · Falabella.com</span></div>
+<div><strong>Patricio González</strong><span>Gerente Home Delivery · Falabella.com</span></div>
+</div>
+<p class="note">Datos de contacto disponibles a solicitud.</p>
+</section>
+</main>
+</div>
+</body>
+</html>
