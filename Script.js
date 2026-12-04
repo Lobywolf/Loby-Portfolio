@@ -367,14 +367,30 @@ function returnHome(target) {
 
 document.querySelectorAll('.area-rail').forEach(setupProjectRail);
 setupTouchNavigation();
-document.querySelectorAll('.tool-group-toggle').forEach(button => {
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    const setExpanded = expanded => {
-        button.setAttribute('aria-expanded', String(expanded));
-        panel.inert = !expanded;
-    };
-    setExpanded(false);
-    button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') === 'false'));
+const toolToggles = [...document.querySelectorAll('.tool-group-toggle')];
+const setToolGroupExpanded = (button, expanded) => {
+    button.setAttribute('aria-expanded', String(expanded));
+    document.getElementById(button.getAttribute('aria-controls')).inert = !expanded;
+};
+toolToggles.forEach(button => {
+    setToolGroupExpanded(button, false);
+    button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'false';
+        setToolGroupExpanded(button, expanded);
+        if (!expanded || !mobileLayout.matches) return;
+        // En celular solo queda abierta una categoría a la vez.
+        toolToggles.forEach(other => {
+            if (other !== button) setToolGroupExpanded(other, false);
+        });
+        // Al cerrarse una categoría de arriba, la abierta sube: se deja a la vista.
+        window.setTimeout(() => {
+            const top = button.getBoundingClientRect().top;
+            const minTop = header.offsetHeight + 12;
+            if (top < minTop || top > window.innerHeight * .6) {
+                window.scrollTo({ top: window.scrollY + top - minTop, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+            }
+        }, reducedMotion.matches ? 0 : 460);
+    });
 });
 document.querySelectorAll('.project-carousel').forEach(setupProjectCarousel);
 screenArrows.forEach(button => button.addEventListener('click', () => {
@@ -433,6 +449,7 @@ if (timeline) {
         const box = timeline.getBoundingClientRect();
         const progress = Math.min(1, Math.max(0, (anchor - box.top) / box.height));
         timeline.style.setProperty('--timeline-progress', progress.toFixed(3));
+        timeline.classList.toggle('is-idle', progress <= 0 || progress >= 1);
         stops.forEach(stop => stop.classList.toggle('is-reached', stop.getBoundingClientRect().top + 12 <= anchor));
     };
     const requestTimeline = () => { timelineFrame ??= requestAnimationFrame(updateTimeline); };
@@ -441,3 +458,30 @@ if (timeline) {
     window.addEventListener('hashchange', requestTimeline);
     updateTimeline();
 }
+
+// Tema claro / oscuro: se guarda la elección del visitante
+(() => {
+    const root = document.documentElement;
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const apply = (theme) => {
+        const light = theme === 'light';
+        if (light) root.dataset.theme = 'light';
+        else delete root.dataset.theme;
+        if (themeColor) themeColor.content = light ? '#ffffff' : '#050916';
+        toggles.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(light));
+            const text = light ? 'Modo oscuro' : 'Modo claro';
+            const label = btn.querySelector('.theme-toggle-label');
+            if (label) label.textContent = text;
+            else btn.setAttribute('aria-label', 'Activar ' + text.toLowerCase());
+        });
+    };
+    apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+    toggles.forEach((btn) => btn.addEventListener('click', () => {
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        apply(next);
+        try { localStorage.setItem('loby-theme', next); } catch (e) { /* sin almacenamiento */ }
+    }));
+    document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();
