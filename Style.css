@@ -455,7 +455,6 @@ html:not(.js) .timeline-tip { display: none; }
     .timeline::after, .timeline-tip, .timeline-node, .timeline-card { transition: none; }
     .timeline-card { transform: none; }
 }
-}
 .skills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
 .about { row-gap: 20px; }
 .about > .references { grid-column: 2; }
