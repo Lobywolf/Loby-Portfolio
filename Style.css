@@ -735,3 +735,11 @@ html:not(.js) .timeline-tip { display: none; }
 /* Proyectos que aún no tienen imágenes ni detalle */
 .wip-badge { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 2px 10px; border: 1px dashed var(--tint-border-strong); border-radius: 999px; background: var(--tint); color: var(--accent-soft); font-size: .75rem; font-weight: 650; letter-spacing: .2px; }
 .wip-badge::before { content: '●'; content: '●' / ''; font-size: .5rem; color: var(--accent); }
+
+/* Claude destacado */
+.hero-copy > p.hero-ai { display: flex; align-items: center; gap: 10px; max-width: 540px; margin-top: 14px; padding: 10px 14px; border: 1px solid var(--tint-border-strong); border-radius: 12px; background: linear-gradient(120deg, var(--card-tint), transparent 80%), var(--surface); color: var(--ink); font-size: 15px; line-height: 1.55; }
+.hero-ai img { flex: none; width: 22px; height: 22px; border-radius: 6px; }
+.hero-ai strong { color: var(--accent); }
+.skill-grid li.skill-featured { grid-column: 1 / -1; border-color: var(--tint-border-strong); background: linear-gradient(120deg, var(--card-tint), transparent 70%), var(--surface); }
+.skill-featured .logo-tile img { width: 24px; height: 24px; }
+.tool-card.tool-card-featured { border-color: var(--tint-border-strong); background: linear-gradient(140deg, var(--card-tint), transparent 75%), var(--surface); }

@@ -14,7 +14,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, ListFlowable, ListI
 SALIDA = Path(__file__).resolve().parent.parent / "docs" / "CV-Franco-Caro-Lobos-ATS.pdf"
 
 NOMBRE = "Franco Caro Lobos"
-CARGO = "Diseñador en Comunicación Visual | UX/UI, identidad de marca y diseño editorial"
+CARGO = "Diseñador en Comunicación Visual | UX/UI, identidad de marca e IA aplicada con Claude"
 CONTACTO = [
     "Lo Prado, Santiago, Chile",
     "francocarolobos92@gmail.com",
@@ -28,7 +28,8 @@ PERFIL = (
     "diseño editorial, diseño UX/UI y comunicación digital. Ordeno información técnica y "
     "comercial para que sea clara, consistente y fácil de usar. Experiencia creando un "
     "sistema de diseño interno (design system) y rediseñando una plataforma de capacitación "
-    "que redujo en 58% el tiempo de capacitación."
+    "que redujo en 58% el tiempo de capacitación. Uso Claude y Claude Code a diario, a nivel "
+    "avanzado, para crear sitios web y apps, automatizar tareas y acelerar proyectos de diseño."
 )
 
 EXPERIENCIA = [
@@ -40,10 +41,9 @@ EXPERIENCIA = [
         "logros": [
             "Diseñé los manuales de marca de PTJ y PPE para unificar web, redes sociales y comunicaciones.",
             "Maqueté los brochures 2025-2026, fichas técnicas y el portafolio LATAM de productos.",
-            "Creé el sitio web corporativo de JEMO y actualizo las tiendas Shopify de PTJ y PPE.",
+            "Creé con Claude el sitio web corporativo de JEMO y actualizo las tiendas Shopify de PTJ y PPE.",
             "Diseño campañas de email marketing en Mailchimp, comunicados internos y piezas para redes sociales.",
-            "Preparé gráficas y merchandising para un stand en un evento del MOP.",
-            "Hago fotografía y video de productos y proyectos.",
+            "Preparé gráficas y merchandising para un stand del MOP, y hago fotografía y video de productos.",
         ],
     },
     {
@@ -98,6 +98,7 @@ EDUCACION = [
 ]
 
 HABILIDADES = [
+    "IA aplicada con Claude (Claude Code, agentes y automatizaciones)",
     "Diseño UX/UI", "Sistemas de diseño (design systems)", "Identidad visual y branding",
     "Manuales de marca", "Diseño editorial", "Diseño web", "Shopify",
     "Redes sociales", "Email marketing", "Fotografía", "Edición de video",
@@ -105,9 +106,9 @@ HABILIDADES = [
 ]
 
 HERRAMIENTAS = [
-    "Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro",
+    "Claude y Claude Code (avanzado)", "Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro",
     "Adobe After Effects", "Shopify", "Mailchimp", "Meta Business Suite", "Google Workspace",
-    "Visual Studio Code", "GitHub", "Cloudflare", "Unity", "ChatGPT", "Claude", "Gemini",
+    "Visual Studio Code", "GitHub", "Cloudflare", "Unity", "ChatGPT", "Gemini",
     "Microsoft Copilot", "ElevenLabs",
 ]
 
@@ -175,7 +176,7 @@ def construir():
     doc = SimpleDocTemplate(str(SALIDA), pagesize=A4, leftMargin=17 * mm, rightMargin=17 * mm,
                             topMargin=11 * mm, bottomMargin=10 * mm,
                             title=f"CV {NOMBRE}", author=NOMBRE,
-                            subject="Currículum vitae", keywords="Diseñador UX/UI, Figma, design system, identidad de marca, diseño editorial")
+                            subject="Currículum vitae", keywords="Diseñador UX/UI, Claude, Claude Code, IA, Figma, design system, identidad de marca, diseño editorial")
     doc.build(h)
 
 
