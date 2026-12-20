@@ -1,8 +1,11 @@
 # Genera docs/CV-Franco-Caro-Lobos-ATS.pdf: version simple del CV para portales de empleo
 # que filtran con software (ATS). Una sola columna, sin foto, sin iconos ni tablas,
 # texto seleccionable y titulos estandar.
-# Uso: python3 cv/cv_ats.py   (requiere: pip install reportlab)
+# Uso: python3 cv/cv_ats.py       (español)
+#      python3 cv/cv_ats.py en    (inglés, docs/CV-Franco-Caro-Lobos-EN.pdf)
+# Requiere: pip install reportlab
 # Si cambias algo en cv/cv.html (el CV con diseno), cambialo tambien aqui.
+import sys
 from pathlib import Path
 
 from reportlab.lib.pagesizes import A4
@@ -122,6 +125,58 @@ REFERENCIAS = [
 ]
 
 
+TITULOS_ES = {k: k for k in ["PERFIL PROFESIONAL", "EXPERIENCIA LABORAL", "EDUCACIÓN", "HABILIDADES", "HERRAMIENTAS", "IDIOMAS", "REFERENCIAS"]}
+T = TITULOS_ES
+
+if len(sys.argv) > 1 and sys.argv[1] == "en":
+    SALIDA = SALIDA.with_name("CV-Franco-Caro-Lobos-EN.pdf")
+    T = {"PERFIL PROFESIONAL": "PROFESSIONAL SUMMARY", "EXPERIENCIA LABORAL": "WORK EXPERIENCE", "EDUCACIÓN": "EDUCATION",
+         "HABILIDADES": "SKILLS", "HERRAMIENTAS": "TOOLS", "IDIOMAS": "LANGUAGES", "REFERENCIAS": "REFERENCES"}
+    CARGO = "Visual Communication Designer | UX/UI, brand identity and applied AI with Claude"
+    CONTACTO = ["Santiago, Chile", "francocarolobos92@gmail.com", "+56 9 9389 3939",
+                "Portfolio: https://lobywolf.github.io/Loby-Portfolio/en/",
+                "LinkedIn: https://www.linkedin.com/in/francocarolobosdiseño/"]
+    PERFIL = ("Visual Communication Designer with experience since 2021 in brand identity, editorial design, "
+              "UX/UI design and digital communication. I organize technical and sales information so it is clear, "
+              "consistent and easy to use. Experience building an internal design system and redesigning a training "
+              "platform that cut training time by 58%. I use Claude and Claude Code daily, at an advanced level, to build "
+              "websites and apps, automate tasks and speed up design projects.")
+    EXPERIENCIA = [
+        {"cargo": "Graphic Designer", "empresa": "PTJ Postes y Torres JEMO and PPE (JEMO group)", "fechas": "February 2025 – Present",
+         "detalle": "Full time.", "logros": [
+            "Designed the PTJ and PPE brand guidelines to unify web, social media and communications.",
+            "Laid out the 2025-2026 brochures, technical data sheets and the Latin America product portfolio.",
+            "Built the JEMO corporate website with Claude and maintain the PTJ and PPE Shopify stores.",
+            "Design email marketing campaigns in Mailchimp, internal announcements and social media content.",
+            "Prepared graphics and merchandise for a booth at a Ministry of Public Works event, and shoot product photography and video."]},
+        {"cargo": "UX/UI Designer (internship)", "empresa": "Falabella.com, logistics area", "fechas": "September 2024 – January 2025",
+         "detalle": "", "logros": [
+            "Led the redesign of Academia, the training platform for delivery drivers.",
+            "Cut training time by 58%, from 1 h 40 min to 40 min.",
+            "Created an internal design system to standardize the team's visual materials.",
+            "Designed visual content so logistics protocols were easier to understand and apply."]},
+        {"cargo": "Community Manager", "empresa": "Container & Houses", "fechas": "July 2023 – May 2024", "detalle": "",
+         "logros": ["Created social media content and strengthened the brand identity on digital platforms."]},
+        {"cargo": "Freelance Graphic Designer", "empresa": "Casas Alvarado", "fechas": "July 2022 – January 2023", "detalle": "",
+         "logros": ["Designed social media graphics: product retouching in Photoshop and feature and price information."]},
+        {"cargo": "Freelance 3D Artist", "empresa": "3D avatars for VRChat", "fechas": "2021 – 2022", "detalle": "",
+         "logros": ["Customized avatars on commission: texture painting, model modding, Unity setup and publishing to VRChat.",
+                    "Built my own community and became known in that scene."]},
+    ]
+    EDUCACION = [{"titulo": "Bachelor's degree in Arts, Sciences and Technologies of Visual Communication Design",
+                  "lugar": "Universidad Tecnológica Metropolitana (UTEM), Chile", "fechas": "2018 – 2024",
+                  "detalle": "Thesis project: design of an app for people with dissociative disorders."}]
+    HABILIDADES = ["Applied AI with Claude (Claude Code, agents and automations)", "UX/UI design", "Design systems",
+                   "Visual identity and branding", "Brand guidelines", "Editorial design", "Web design", "Shopify",
+                   "Social media", "Email marketing", "Photography", "Video editing", "3D texturing", "Event design"]
+    HERRAMIENTAS = [h.replace("Claude y Claude Code (avanzado)", "Claude and Claude Code (advanced)") for h in HERRAMIENTAS]
+    IDIOMAS = "Spanish (native). English (intermediate)."
+    REFERENCIAS = ["Carolina Riquelme, Deputy Sales and Marketing Manager, PTJ",
+                   "Slawnik Mundo, Control Tower Lead, Falabella.com",
+                   "Gustavo Chinchón, Deputy Routing Manager, Falabella.com",
+                   "Patricio González, Home Delivery Manager, Falabella.com"]
+
+
 def construir():
     tinta = HexColor("#151a2d")
     gris = HexColor("#4a5066")
@@ -145,38 +200,38 @@ def construir():
     for c in CONTACTO[3:]:
         h.append(Paragraph(c, contacto))
 
-    h.append(Paragraph("PERFIL PROFESIONAL", titulo))
+    h.append(Paragraph(T["PERFIL PROFESIONAL"], titulo))
     h.append(Paragraph(PERFIL, base))
 
-    h.append(Paragraph("EXPERIENCIA LABORAL", titulo))
+    h.append(Paragraph(T["EXPERIENCIA LABORAL"], titulo))
     for e in EXPERIENCIA:
         bloque = [Paragraph(f"{e['cargo']} – {e['empresa']}", puesto),
                   Paragraph(e["fechas"] + (f". {e['detalle']}" if e["detalle"] else ""), linea),
                   lista(e["logros"])]
         h.append(KeepTogether(bloque))
 
-    h.append(Paragraph("EDUCACIÓN", titulo))
+    h.append(Paragraph(T["EDUCACIÓN"], titulo))
     for ed in EDUCACION:
         h.append(KeepTogether([Paragraph(ed["titulo"], puesto),
                                Paragraph(f"{ed['lugar']}, {ed['fechas']}", linea),
                                Paragraph(ed["detalle"], base)]))
 
-    h.append(Paragraph("HABILIDADES", titulo))
+    h.append(Paragraph(T["HABILIDADES"], titulo))
     h.append(Paragraph(", ".join(HABILIDADES) + ".", base))
 
-    h.append(Paragraph("HERRAMIENTAS", titulo))
+    h.append(Paragraph(T["HERRAMIENTAS"], titulo))
     h.append(Paragraph(", ".join(HERRAMIENTAS) + ".", base))
 
-    h.append(Paragraph("IDIOMAS", titulo))
+    h.append(Paragraph(T["IDIOMAS"], titulo))
     h.append(Paragraph(IDIOMAS, base))
 
-    h.append(Paragraph("REFERENCIAS", titulo))
+    h.append(Paragraph(T["REFERENCIAS"], titulo))
     h.append(Paragraph("; ".join(REFERENCIAS) + ".", base))
 
     doc = SimpleDocTemplate(str(SALIDA), pagesize=A4, leftMargin=17 * mm, rightMargin=17 * mm,
                             topMargin=11 * mm, bottomMargin=10 * mm,
                             title=f"CV {NOMBRE}", author=NOMBRE,
-                            subject="Currículum vitae", keywords="Diseñador UX/UI, Claude, Claude Code, IA, Figma, design system, identidad de marca, diseño editorial")
+                            subject="Currículum vitae" if T is TITULOS_ES else "Resume", keywords="Diseñador UX/UI, Claude, Claude Code, IA, Figma, design system, identidad de marca, diseño editorial")
     doc.build(h)
 
 

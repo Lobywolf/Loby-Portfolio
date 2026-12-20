@@ -6,6 +6,8 @@
 <meta name="description" content="Portafolio de Franco Caro Lobos, diseñador en comunicación visual. Proyectos de identidad, comunicación digital, diseño web y producción audiovisual.">
 <title>Franco Caro Lobos | Diseño y comunicación visual</title>
 <link rel="canonical" href="https://lobywolf.github.io/Loby-Portfolio/">
+<link rel="alternate" hreflang="es" href="https://lobywolf.github.io/Loby-Portfolio/">
+<link rel="alternate" hreflang="en" href="https://lobywolf.github.io/Loby-Portfolio/en/">
 <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, etc.) -->
 <meta name="theme-color" content="#050916">
 <script>try{if(localStorage.getItem("loby-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
@@ -75,6 +77,7 @@
 </div>
 <button class="theme-toggle contact-icon header-theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Activar modo claro" title="Cambiar tema"><svg class="interface-icon icon-when-dark" aria-hidden="true" focusable="false"><use href="#icon-sun"/></svg><svg class="interface-icon icon-when-light" aria-hidden="true" focusable="false"><use href="#icon-moon"/></svg></button>
 <div class="header-contact" aria-label="Contacto">
+<a class="contact-icon lang-switch" data-lang-switch href="en/" hreflang="en" lang="en" aria-label="View in English" title="English">EN</a>
 <a class="contact-icon" href="mailto:francocarolobos92@gmail.com" aria-label="Enviar correo a francocarolobos92@gmail.com" title="francocarolobos92@gmail.com"><svg class="interface-icon" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg></a>
 <a class="contact-icon" href="tel:+56993893939" aria-label="Llamar al +56 9 9389 3939" title="Llamar +56 9 9389 3939"><svg class="interface-icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg></a>
 <a class="contact-icon" href="https://www.linkedin.com/in/francocarolobosdise%C3%B1o/" target="_blank" rel="noopener" aria-label="LinkedIn (se abre en una pestaña nueva)" title="LinkedIn"><svg class="interface-icon" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg></a>
@@ -719,18 +722,37 @@
 <a class="btn btn-secondary project-link" href="https://ppe.cl/" target="_blank" rel="noopener" aria-label="Visitar el sitio de PPE en otra pestaña">Visitar el sitio de PPE</a>
 </div>
 </article>
+<article class="media-slot project-single" id="casas-containers">
+<img class="project-cover" src="img/proyectos/casas-containers/01.webp" alt="Portada de una propuesta de sitio para Casas Containers MCL, con el título Viviendas modulares sobre la foto de una casa moderna." width="630" height="300" loading="lazy" decoding="async">
+<div class="project-caption">
+<span class="project-credit">Casas Containers MCL</span>
+<h4>Propuesta de sitio web</h4>
+<p>Portada para el sitio de viviendas modulares, con menú, llamados a cotizar y beneficios destacados.</p>
+</div>
+</article>
 </div>
 </div>
 </div>
 <div class="area-series" id="apps">
 <h4 class="series-title">Apps</h4>
-<article class="media-slot area-main" id="falabella-app">
-<div class="project-icons" aria-hidden="true"><span class="icon-tile"><svg class="interface-icon" focusable="false"><use href="#icon-route"/></svg></span></div>
+<article class="media-slot area-main project-carousel" id="falabella-app" aria-labelledby="carrusel-falabella-app-titulo">
 <div class="project-caption">
-<span class="wip-badge">En construcción</span>
-<span class="project-credit">Falabella.com</span>
-<h4>App web de aprendizaje para transportistas</h4>
-<p>Instructivos para cada situación y un diccionario de palabras clave para conductores y transportistas.</p>
+<span class="project-credit">Falabella.com · Práctica profesional</span>
+<h4 id="carrusel-falabella-app-titulo">Academia, app web de aprendizaje para transportistas</h4>
+<p>Plataforma para que los conductores conozcan rutas, cargas y envíos, con énfasis en la última milla: protocolos para cada situación, un glosario de conceptos y videos instructivos, junto con la campaña de lanzamiento.</p>
+<div class="project-links">
+<a class="btn btn-secondary project-link" href="https://academiaf.glide.page/" target="_blank" rel="noopener" aria-label="Visitar Academia en otra pestaña">Visitar Academia</a>
+<a class="btn btn-secondary project-link" href="https://www.youtube.com/watch?v=EYMC-fP3pMA" target="_blank" rel="noopener" aria-label="Ver el video de introducción a Academia en YouTube, en otra pestaña">Ver video de introducción</a>
+</div>
+</div>
+<div class="carousel-track carousel-wide" id="carrusel-falabella-app" role="group" aria-label="Pantallas de Academia, app web de aprendizaje para transportistas" tabindex="0">
+<img src="img/proyectos/falabella-academia/01.webp" alt="Código QR para entrar a Academia y tres pantallas de la app: bienvenida con video de introducción, protocolos de Tren Logístico, Site to Store y Última Milla, y el glosario de conceptos." width="1600" height="779" loading="lazy" decoding="async" draggable="false">
+<img src="img/proyectos/falabella-academia/02.webp" alt="Tres protocolos ilustrados para conductores: daño a la propiedad, accidentes y siniestros, con pasos numerados e íconos." width="1600" height="1307" loading="lazy" decoding="async" draggable="false">
+</div>
+<div class="carousel-controls" aria-label="Controles de Academia, app web de aprendizaje para transportistas" role="group">
+<button type="button" data-carousel-step="-1" aria-controls="carrusel-falabella-app" aria-disabled="true">Anterior</button>
+<span class="carousel-position" role="status">1 de 2</span>
+<button type="button" data-carousel-step="1" aria-controls="carrusel-falabella-app">Siguiente</button>
 </div>
 </article>
 <div class="area-more">
@@ -739,16 +761,152 @@
 <div class="rail-buttons"><button class="rail-arrow" type="button" data-rail-step="-1" aria-controls="rail-apps" aria-label="Anteriores: Más proyectos de Apps"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="rail-arrow" type="button" data-rail-step="1" aria-controls="rail-apps" aria-label="Siguientes: Más proyectos de Apps"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></div>
 </div>
 <div class="area-rail" id="rail-apps" role="group" aria-label="Más proyectos de Apps" tabindex="0">
-<article class="media-slot" id="proyecto-titulo">
-<div class="project-icons" aria-hidden="true"><span class="icon-tile"><svg class="interface-icon" focusable="false"><use href="#icon-school"/></svg></span></div>
+<article class="media-slot project-carousel" id="proyecto-titulo" aria-labelledby="carrusel-proyecto-titulo-titulo">
+<div class="project-caption">
+<span class="project-credit">Proyecto de título · UTEM</span>
+<h4 id="carrusel-proyecto-titulo-titulo">App para personas con trastornos disociativos</h4>
+<p>Diseño de la app en Figma: ícono y mascota, inicio de sesión, selección de perfil, preguntas iniciales y un registro de emociones en calendario.</p>
+</div>
+<div class="carousel-track carousel-wide" id="carrusel-proyecto-titulo" role="group" aria-label="Pantallas de App para personas con trastornos disociativos" tabindex="0">
+<img src="img/proyectos/proyecto-titulo/01.webp" alt="Ícono de la app con un gato naranjo y dos pantallas: la mascota pregunta quién eres y cómo te sientes hoy." width="1600" height="900" loading="lazy" decoding="async" draggable="false">
+<img src="img/proyectos/proyecto-titulo/02.webp" alt="Pantallas de inicio de sesión, la pregunta inicial sobre el diagnóstico y el registro de emociones en un calendario mensual." width="1600" height="900" loading="lazy" decoding="async" draggable="false">
+</div>
+<div class="carousel-controls" aria-label="Controles de App para personas con trastornos disociativos" role="group">
+<button type="button" data-carousel-step="-1" aria-controls="carrusel-proyecto-titulo" aria-disabled="true">Anterior</button>
+<span class="carousel-position" role="status">1 de 2</span>
+<button type="button" data-carousel-step="1" aria-controls="carrusel-proyecto-titulo">Siguiente</button>
+</div>
+</article>
+<article class="media-slot" id="geeknexus">
+<div class="project-icons" aria-hidden="true"><span class="icon-tile"><svg class="interface-icon" focusable="false"><use href="#icon-bag"/></svg></span></div>
 <div class="project-caption">
 <span class="wip-badge">En construcción</span>
-<span class="project-credit">Proyecto de título · UTEM</span>
-<h4>App para personas con trastornos disociativos</h4>
-<p>Diseño de una aplicación como proyecto de título de la licenciatura.</p>
+<span class="project-credit">Prototipo · Figma Make</span>
+<h4>GeekNexus</h4>
+<p>Prototipo de app social para comprar, vender y ofrecer servicios dentro de la comunidad friki, hecho con IA en Figma Make.</p>
 </div>
 </article>
 <!-- Proyectos universitarios: agrega aquí cada proyecto como un <article class="media-slot"> (igual que los de arriba). -->
+</div>
+</div>
+</div>
+<div class="area-series" id="universidad">
+<h4 class="series-title">Proyectos universitarios</h4>
+<article class="media-slot area-main project-carousel" id="ruta-chicha" aria-labelledby="carrusel-ruta-chicha-titulo">
+<div class="project-caption">
+<span class="project-credit">UTEM · Trabajo en equipo</span>
+<h4 id="carrusel-ruta-chicha-titulo">La Ruta de la Chicha</h4>
+<p>Prototipo interactivo de sitio web para promover el turismo de las chicherías de Curacaví. Lo trabajamos con Design Thinking: visitas, investigación y entrevistas con productores, hasta llegar a la marca, las rutas y el sitio.</p>
+</div>
+<div class="carousel-track carousel-wide" id="carrusel-ruta-chicha" role="group" aria-label="Imágenes de La Ruta de la Chicha" tabindex="0">
+<img src="img/proyectos/ruta-chicha/01.webp" alt="Portada del sitio La Ruta de la Chicha, con el logo sobre los cerros de Curacaví." width="1154" height="495" loading="lazy" decoding="async" draggable="false">
+<img src="img/proyectos/ruta-chicha/02.webp" alt="Las rutas de los sectores La Viña, Urbano y Las Rosas en pantallas de computador, con mapas y la ubicación de cada chichería." width="1156" height="442" loading="lazy" decoding="async" draggable="false">
+<img src="img/proyectos/ruta-chicha/03.webp" alt="Sistema de diseño de la marca: logo que une un racimo de uvas con un símbolo de ubicación, y el menú del sitio." width="845" height="645" loading="lazy" decoding="async" draggable="false">
+</div>
+<div class="carousel-controls" aria-label="Controles de La Ruta de la Chicha" role="group">
+<button type="button" data-carousel-step="-1" aria-controls="carrusel-ruta-chicha" aria-disabled="true">Anterior</button>
+<span class="carousel-position" role="status">1 de 3</span>
+<button type="button" data-carousel-step="1" aria-controls="carrusel-ruta-chicha">Siguiente</button>
+</div>
+</article>
+<div class="area-more">
+<div class="area-more-head">
+<p class="area-more-title">Más proyectos universitarios</p>
+<div class="rail-buttons"><button class="rail-arrow" type="button" data-rail-step="-1" aria-controls="rail-automatizacion" aria-label="Anteriores: Más proyectos de Automatización con Claude"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="rail-arrow" type="button" data-rail-step="1" aria-controls="rail-automatizacion" aria-label="Siguientes: Más proyectos de Automatización con Claude"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</div>
+<div class="area-rail" id="rail-automatizacion" role="group" aria-label="Más proyectos de Automatización con Claude" tabindex="0">
+<article class="media-slot" id="asistente-claude">
+<div class="project-icons" aria-hidden="true"><span class="icon-tile"><svg class="interface-icon" focusable="false"><use href="#icon-spark"/></svg></span></div>
+<div class="project-caption">
+<span class="wip-badge">En construcción</span>
+<span class="project-credit">Agentes de Claude</span>
+<h4>Asistente personal con agentes</h4>
+<p>Agentes que revisan mi correo y calendario, me recuerdan pendientes y preparan borradores de respuesta para redes sociales.</p>
+</div>
+</article>
+<article class="media-slot" id="app-finanzas">
+<div class="project-icons" aria-hidden="true"><span class="icon-tile"><svg class="interface-icon" focusable="false"><use href="#icon-code"/></svg></span></div>
+<div class="project-caption">
+<span class="wip-badge">En construcción</span>
+<span class="project-credit">App propia · Claude Code</span>
+<h4>App de finanzas personales</h4>
+<p>App Android que lee las notificaciones del banco y ordena los gastos. La desarrollo y la pruebo con Claude Code.</p>
+</div>
+</article>
+<article class="media-slot" id="secciones-shopify">
+<div class="project-icons" aria-hidden="true"><span class="icon-tile"><svg class="interface-icon" focusable="false"><use href="#icon-bag"/></svg></span></div>
+<div class="project-caption">
+<span class="wip-badge">En construcción</span>
+<span class="project-credit">Proyecto propio · Claude Code</span>
+<h4>Secciones para tiendas Shopify</h4>
+<p>Secciones listas para instalar en cualquier tema, programadas y probadas con Claude Code.</p>
+<!-- Gumroad: cuando la tienda tenga dirección pública, cambia esta línea por <a class="btn btn-secondary project-link" href="URL_DE_TU_TIENDA" target="_blank" rel="noopener">Ver en Gumroad</a> -->
+<p class="project-note">Pronto a la venta en Gumroad.</p>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section class="area" id="ux-web" aria-labelledby="area-ux-web-title">
+<div class="area-heading"><h3 id="area-ux-web-title">UX y web</h3><p>Sitios, tiendas y herramientas comerciales.</p></div>
+<div class="area-series" id="sitios-web">
+<h4 class="series-title">Proyectos universitarios</h4>
+<article class="media-slot area-main" id="jemo-3">
+<div class="project-icons" aria-hidden="true"><span class="icon-tile"><svg class="interface-icon" focusable="false"><use href="#icon-code"/></svg></span></div>
+<div class="project-caption">
+<span class="project-credit">JEMO</span>
+<h4>Sitio web institucional</h4>
+<p>Creación del sitio de JEMO desde cero con Claude.</p>
+<a class="btn btn-secondary project-link" href="https://www.jemo.cl/" target="_blank" rel="noopener" aria-label="Visitar el sitio de JEMO en otra pestaña">Visitar el sitio de JEMO</a>
+</div>
+</article>
+<div class="area-more">
+<div class="area-more-head">
+<p class="area-more-title">Más de sitios web</p>
+<div class="rail-buttons"><button class="rail-arrow" type="button" data-rail-step="-1" aria-controls="rail-universidad" aria-label="Anteriores: Más proyectos de Proyectos universitarios"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="rail-arrow" type="button" data-rail-step="1" aria-controls="rail-universidad" aria-label="Siguientes: Más proyectos de Proyectos universitarios"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</div>
+<div class="area-rail" id="rail-universidad" role="group" aria-label="Más proyectos universitarios" tabindex="0">
+<article class="media-slot project-single" id="lart">
+<img class="project-cover" src="img/proyectos/lart/01.webp" alt="Portada del prototipo Lart, una plataforma para mostrar ilustración y fotografía." width="1155" height="534" loading="lazy" decoding="async">
+<div class="project-caption">
+<span class="project-credit">UTEM · Prototipo web</span>
+<h4>Lart</h4>
+<p>Prototipo de plataforma web para que artistas posicionen su estilo y encuentren referencias de ilustración y fotografía.</p>
+</div>
+</article>
+<article class="media-slot project-single" id="telemedik">
+<img class="project-cover" src="img/proyectos/telemedik/01.webp" alt="Portada del prototipo Telemedik, un sitio de telemedicina con el botón para agendar hora." width="1155" height="534" loading="lazy" decoding="async">
+<div class="project-caption">
+<span class="project-credit">UTEM · Prototipo web</span>
+<h4>Telemedik</h4>
+<p>Prototipo de sitio de telemedicina infantil, con agenda de horas y consultas por videollamada.</p>
+</div>
+</article>
+<article class="media-slot project-single" id="infografia-sal">
+<img class="project-cover" src="img/proyectos/infografia-sal/01.webp" alt="Infografía ilustrada del proceso de la sal, desde el picado en la mina hasta el envasado, con maquinaria y personajes." width="1200" height="900" loading="lazy" decoding="async">
+<div class="project-caption">
+<span class="project-credit">UTEM · Taller de Diseño V</span>
+<h4>Infografía: proceso de la sal</h4>
+<p>Ilustración que explica paso a paso cómo se extrae y procesa la sal, del picado al tamizado.</p>
+</div>
+</article>
+<article class="media-slot project-single" id="afiches-cine">
+<img class="project-cover" src="img/proyectos/afiches-cine/01.webp" alt="Dos afiches de cine rediseñados: La Grande Bellezza, con una copa en forma de reloj de arena, y Loving Vincent, con una carta encadenada sobre un fondo de Van Gogh." width="1200" height="900" loading="lazy" decoding="async">
+<div class="project-caption">
+<span class="project-credit">UTEM · Taller de Diseño III</span>
+<h4>Afiches cinematográficos</h4>
+<p>Nuevas propuestas de afiche para La Grande Bellezza y Loving Vincent, con fotografía y fotomontaje.</p>
+</div>
+</article>
+<article class="media-slot project-single" id="fitmoment">
+<img class="project-cover" src="img/proyectos/fitmoment/01.webp" alt="Marca FitMoment aplicada al ícono de una app en un celular y estampada en una polera negra." width="1200" height="900" loading="lazy" decoding="async">
+<div class="project-caption">
+<span class="project-credit">UTEM · Taller de Diseño IV</span>
+<h4>FitMoment</h4>
+<p>Imagotipo e isologo para una marca de entrenamiento, con sus variantes aplicadas a app y vestuario.</p>
+</div>
+</article>
 </div>
 </div>
 </div>
