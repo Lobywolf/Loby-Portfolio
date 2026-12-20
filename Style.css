@@ -408,6 +408,7 @@ h4 { font-size: 17px; font-weight: 600; }
 .carousel-controls button:not([aria-disabled="true"]):hover { border-color: var(--accent); }
 .carousel-position { min-width: 3.5rem; color: var(--muted); font-size: .875rem; text-align: center; }
 .project-link { margin-top: 10px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0 10px; }
 .about { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(24px, 5vw, 64px); padding-block: 44px; }
 .about-profile { display: grid; gap: 18px; position: sticky; top: calc(var(--header-h, 70px) + 24px); }
 .about-portrait { display: block; width: min(100%, 320px); height: auto; border-radius: 18px; border: 1px solid var(--portrait-line); }

@@ -1,10 +1,10 @@
 # Pendientes del portafolio
 
 ## Contenido
-- [ ] **Proyectos e imágenes**: completar los que faltan. Los proyectos sin imágenes llevan la etiqueta "En construcción" (`<span class="wip-badge">En construcción</span>`); bórrala del proyecto cuando le pongas imágenes. Hoy la tienen: app de transportistas, GeekNexus, retratos del equipo, video institucional, fotografía y video en terreno, avatares, los tres de correos, firma de correo y gráficas para eventos.
+- [ ] **Proyectos e imágenes**: completar los que faltan. Los proyectos sin imágenes llevan la etiqueta "En construcción" (`<span class="wip-badge">En construcción</span>`); bórrala del proyecto cuando le pongas imágenes. Hoy la tienen: GeekNexus, retratos del equipo, video institucional, fotografía y video en terreno, avatares, los tres de correos, firma de correo y gráficas para eventos.
 - [ ] **Casos de estudio** (páginas en `casos/`, bloque "Casos destacados" arriba de Proyectos):
   - [ ] `casos/manual-de-marca.html` (PTJ y PPE): imágenes ya puestas. Falta revisar los textos marcados `REVISAR` y agregar un dato de resultado si lo hay.
-  - [ ] `casos/app-transportistas.html` (Falabella.com): lo mismo. Revisar qué se puede mostrar (confidencialidad) y, si hace falta, difuminar los datos internos en las capturas.
+  - [ ] `casos/app-transportistas.html` (Falabella.com): lo mismo. La tarjeta ya tiene capturas de Academia (el correo interno de los protocolos va difuminado). Revisar qué se puede mostrar (confidencialidad) y, si hace falta, difuminar los datos internos en las capturas.
   - [ ] Guardar las imágenes en `img/casos/` en formato .webp.
   - [ ] Opcional: un tercer caso (por ejemplo, el sitio de JEMO o el Shopify y sistema de cotizaciones de PTJ).
 - [ ] **Gumroad**: cuando la tienda tenga dirección pública, pon el enlace en la tarjeta "Secciones para tiendas Shopify" (en `index.html` hay un comentario que dice dónde) y borra la línea "Pronto a la venta en Gumroad".
@@ -23,3 +23,4 @@
 - CV actualizado en `docs/CV-Franco-Caro-Lobos.pdf`, conectado al botón "Descargar CV". Para cambiarlo, edita `cv/cv.html` y regenera el PDF con `node cv/exportar.js`.
 - Imágenes de JEMO (solo material público): manuales, brochures, portafolio LATAM, fichas, pendones, letrero FRIL y webinars, en `img/proyectos/`. Quedan fuera a propósito los planos internos, la credencial y las tarjetas con datos personales.
 - Tarjeta para compartir el enlace (Open Graph): `img/og-portafolio.jpg`, 1200×630. Si cambias la foto o el texto, vuelve a exportarla con ese mismo nombre. Para ver cómo queda en LinkedIn: https://www.linkedin.com/post-inspector/
+- Personajes y arte de fursonas del Figma antiguo ("Portafolio gaming"): no se subieron; son personales. Agrégalos solo si quieres mostrarlos.

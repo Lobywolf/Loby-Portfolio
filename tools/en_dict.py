@@ -301,3 +301,31 @@ def tr(s):
         if s.startswith(es):
             t=tr(s[len(es):]) or s[len(es):]; return t+' '+en
     return None
+
+D.update({
+"Falabella.com · Práctica profesional":"Falabella.com · Internship",
+"Academia, app web de aprendizaje para transportistas":"Academia, a learning web app for delivery drivers",
+"Plataforma para que los conductores conozcan rutas, cargas y envíos, con énfasis en la última milla: protocolos para cada situación, un glosario de conceptos y videos instructivos, junto con la campaña de lanzamiento.":"A platform that teaches drivers about routes, loads and shipments, with a focus on the last mile: protocols for every situation, a glossary of terms and how-to videos, plus the launch campaign.",
+"Visitar Academia en otra pestaña":"Visit Academia in a new tab",
+"Visitar Academia":"Visit Academia",
+"Ver el video de introducción a Academia en YouTube, en otra pestaña":"Watch the Academia introduction video on YouTube, in a new tab",
+"Ver video de introducción":"Watch the introduction video",
+"Código QR para entrar a Academia y tres pantallas de la app: bienvenida con video de introducción, protocolos de Tren Logístico, Site to Store y Última Milla, y el glosario de conceptos.":"A QR code to open Academia and three app screens: the welcome screen with the introduction video, the Logistics Train, Site to Store and Last Mile protocols, and the glossary of terms.",
+"Tres protocolos ilustrados para conductores: daño a la propiedad, accidentes y siniestros, con pasos numerados e íconos.":"Three illustrated protocols for drivers: property damage, accidents and incidents, with numbered steps and icons.",
+"Academia, app web de aprendizaje para transportistas":"Academia, a learning web app for delivery drivers",
+})
+
+D.update({
+"Infografía ilustrada del proceso de la sal, desde el picado en la mina hasta el envasado, con maquinaria y personajes.":"Illustrated infographic of how salt is processed, from mining to packing, with machinery and characters.",
+"UTEM · Taller de Diseño V":"UTEM · Design Studio V",
+"Infografía: proceso de la sal":"Infographic: how salt is made",
+"Ilustración que explica paso a paso cómo se extrae y procesa la sal, del picado al tamizado.":"An illustration that explains step by step how salt is extracted and processed, from mining to sieving.",
+"Dos afiches de cine rediseñados: La Grande Bellezza, con una copa en forma de reloj de arena, y Loving Vincent, con una carta encadenada sobre un fondo de Van Gogh.":"Two redesigned film posters: La Grande Bellezza, with a glass shaped like an hourglass, and Loving Vincent, with a chained letter over a Van Gogh background.",
+"UTEM · Taller de Diseño III":"UTEM · Design Studio III",
+"Afiches cinematográficos":"Film posters",
+"Nuevas propuestas de afiche para La Grande Bellezza y Loving Vincent, con fotografía y fotomontaje.":"New poster concepts for La Grande Bellezza and Loving Vincent, using photography and photomontage.",
+"Marca FitMoment aplicada al ícono de una app en un celular y estampada en una polera negra.":"The FitMoment brand applied to an app icon on a phone and printed on a black T-shirt.",
+"UTEM · Taller de Diseño IV":"UTEM · Design Studio IV",
+"FitMoment":"FitMoment",
+"Imagotipo e isologo para una marca de entrenamiento, con sus variantes aplicadas a app y vestuario.":"Logo and brand mark for a fitness brand, with variants applied to an app and clothing.",
+})
