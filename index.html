@@ -739,13 +739,20 @@
 <div class="rail-buttons"><button class="rail-arrow" type="button" data-rail-step="-1" aria-controls="rail-apps" aria-label="Anteriores: Más proyectos de Apps"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="rail-arrow" type="button" data-rail-step="1" aria-controls="rail-apps" aria-label="Siguientes: Más proyectos de Apps"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></div>
 </div>
 <div class="area-rail" id="rail-apps" role="group" aria-label="Más proyectos de Apps" tabindex="0">
-<article class="media-slot" id="proyecto-titulo">
-<div class="project-icons" aria-hidden="true"><span class="icon-tile"><svg class="interface-icon" focusable="false"><use href="#icon-school"/></svg></span></div>
+<article class="media-slot project-carousel" id="proyecto-titulo" aria-labelledby="carrusel-proyecto-titulo-titulo">
 <div class="project-caption">
-<span class="wip-badge">En construcción</span>
 <span class="project-credit">Proyecto de título · UTEM</span>
-<h4>App para personas con trastornos disociativos</h4>
-<p>Diseño de una aplicación como proyecto de título de la licenciatura.</p>
+<h4 id="carrusel-proyecto-titulo-titulo">App para personas con trastornos disociativos</h4>
+<p>Diseño de la app en Figma: ícono y mascota, inicio de sesión, selección de perfil, preguntas iniciales y un registro de emociones en calendario.</p>
+</div>
+<div class="carousel-track carousel-wide" id="carrusel-proyecto-titulo" role="group" aria-label="Pantallas de App para personas con trastornos disociativos" tabindex="0">
+<img src="img/proyectos/proyecto-titulo/01.webp" alt="Ícono de la app con un gato naranjo y dos pantallas: la mascota pregunta quién eres y cómo te sientes hoy." width="1600" height="900" loading="lazy" decoding="async" draggable="false">
+<img src="img/proyectos/proyecto-titulo/02.webp" alt="Pantallas de inicio de sesión, la pregunta inicial sobre el diagnóstico y el registro de emociones en un calendario mensual." width="1600" height="900" loading="lazy" decoding="async" draggable="false">
+</div>
+<div class="carousel-controls" aria-label="Controles de App para personas con trastornos disociativos" role="group">
+<button type="button" data-carousel-step="-1" aria-controls="carrusel-proyecto-titulo" aria-disabled="true">Anterior</button>
+<span class="carousel-position" role="status">1 de 2</span>
+<button type="button" data-carousel-step="1" aria-controls="carrusel-proyecto-titulo">Siguiente</button>
 </div>
 </article>
 <!-- Proyectos universitarios: agrega aquí cada proyecto como un <article class="media-slot"> (igual que los de arriba). -->

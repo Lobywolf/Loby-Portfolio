@@ -1,7 +1,7 @@
 # Pendientes del portafolio
 
 ## Contenido
-- [ ] **Proyectos e imágenes**: completar los que faltan. Los proyectos sin imágenes llevan la etiqueta "En construcción" (`<span class="wip-badge">En construcción</span>`); bórrala del proyecto cuando le pongas imágenes. Hoy la tienen: app de transportistas, proyecto de título, retratos del equipo, video institucional, fotografía y video en terreno, avatares, los tres de correos, firma de correo y gráficas para eventos.
+- [ ] **Proyectos e imágenes**: completar los que faltan. Los proyectos sin imágenes llevan la etiqueta "En construcción" (`<span class="wip-badge">En construcción</span>`); bórrala del proyecto cuando le pongas imágenes. Hoy la tienen: app de transportistas, retratos del equipo, video institucional, fotografía y video en terreno, avatares, los tres de correos, firma de correo y gráficas para eventos.
 - [ ] **Casos de estudio** (páginas en `casos/`, bloque "Casos destacados" arriba de Proyectos):
   - [ ] `casos/manual-de-marca.html` (PTJ y PPE): imágenes ya puestas. Falta revisar los textos marcados `REVISAR` y agregar un dato de resultado si lo hay.
   - [ ] `casos/app-transportistas.html` (Falabella.com): lo mismo. Revisar qué se puede mostrar (confidencialidad) y, si hace falta, difuminar los datos internos en las capturas.
