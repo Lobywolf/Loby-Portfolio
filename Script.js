@@ -1,3 +1,4 @@
+const isEnglish = (document.documentElement.lang || '').startsWith('en');
 const screens = ['inicio', 'herramientas', 'proyectos', 'trayectoria'];
 const slider = document.querySelector('.slider-container');
 const wrapper = document.querySelector('.slider-wrapper');
@@ -28,10 +29,10 @@ function updateToolExperience() {
         const [year, month = 1, day = 1] = label.dataset.experienceSince.split('-').map(Number);
         const anniversary = Date.UTC(currentYear, month - 1, day);
         const years = currentYear - year - (today.getTime() < anniversary ? 1 : 0);
-        let duration = 'Menos de 1 año';
+        let duration = isEnglish ? 'Less than 1 year' : 'Menos de 1 año';
         if (years > 0) {
-            const prefix = label.hasAttribute('data-experience-approximate') ? 'Aprox. ' : '';
-            duration = `${prefix}${years} ${years === 1 ? 'año' : 'años'}`;
+            const prefix = label.hasAttribute('data-experience-approximate') ? (isEnglish ? 'About ' : 'Aprox. ') : '';
+            duration = isEnglish ? `${prefix}${years} ${years === 1 ? 'year' : 'years'}` : `${prefix}${years} ${years === 1 ? 'año' : 'años'}`;
         }
         if (label.textContent !== duration) label.textContent = duration;
     });
@@ -290,7 +291,7 @@ function setupProjectCarousel(carousel) {
         const index = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / track.clientWidth)));
         if (index === current) return;
         current = index;
-        position.textContent = `${current + 1} de ${total}`;
+        position.textContent = `${current + 1} ${isEnglish ? 'of' : 'de'} ${total}`;
         previous.setAttribute('aria-disabled', String(current === 0));
         next.setAttribute('aria-disabled', String(current === total - 1));
     }, { passive: true });
@@ -471,10 +472,10 @@ if (timeline) {
         if (themeColor) themeColor.content = light ? '#ffffff' : '#050916';
         toggles.forEach((btn) => {
             btn.setAttribute('aria-pressed', String(light));
-            const text = light ? 'Modo oscuro' : 'Modo claro';
+            const text = isEnglish ? (light ? 'Dark mode' : 'Light mode') : (light ? 'Modo oscuro' : 'Modo claro');
             const label = btn.querySelector('.theme-toggle-label');
             if (label) label.textContent = text;
-            else btn.setAttribute('aria-label', 'Activar ' + text.toLowerCase());
+            else btn.setAttribute('aria-label', (isEnglish ? 'Switch to ' : 'Activar ') + text.toLowerCase());
         });
     };
     apply(root.dataset.theme === 'light' ? 'light' : 'dark');

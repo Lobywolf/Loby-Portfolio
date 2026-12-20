@@ -745,3 +745,6 @@ html:not(.js) .timeline-tip { display: none; }
 .skill-featured .logo-tile img { width: 24px; height: 24px; }
 .tool-card.tool-card-featured { border-color: var(--tint-border-strong); background: linear-gradient(140deg, var(--card-tint), transparent 75%), var(--surface); }
 .project-note { margin-top: 10px !important; font-size: .875rem !important; color: var(--muted); }
+
+/* Cambio de idioma */
+.lang-switch { font-size: 13px; font-weight: 700; letter-spacing: .5px; text-decoration: none; }

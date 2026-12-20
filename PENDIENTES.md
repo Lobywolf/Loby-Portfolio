@@ -17,6 +17,7 @@
   `<link rel="icon" href="img/favicon.svg" type="image/svg+xml">` y `<link rel="apple-touch-icon" href="img/apple-touch-icon.png">`.
 
 ## Hecho
+- Versión en inglés en `en/index.html` (botón EN/ES arriba, junto a los íconos de contacto). Se genera desde `index.html`: después de cambiar el sitio en español, corre `python3 tools/build_en.py index.html en/index.html`. Si dice que quedaron textos sin traducir, agrégalos en `tools/en_dict.py`. El CV en inglés es `docs/CV-Franco-Caro-Lobos-EN.pdf` (`python3 cv/cv_ats.py en`).
 - CV simple para portales de empleo (filtros automáticos o ATS) en `docs/CV-Franco-Caro-Lobos-ATS.pdf`: una columna, sin foto ni iconos, títulos estándar y palabras clave (UX/UI, Figma, design system). Para cambiarlo, edita `cv/cv_ats.py` y corre `python3 cv/cv_ats.py`. Si cambias `cv/cv.html`, cambia también este.
 - Referencias del sitio iguales a las del CV: Carolina Riquelme (PTJ), Slawnik Mundo, Gustavo Chinchón y Patricio González (Falabella.com).
 - CV actualizado en `docs/CV-Franco-Caro-Lobos.pdf`, conectado al botón "Descargar CV". Para cambiarlo, edita `cv/cv.html` y regenera el PDF con `node cv/exportar.js`.
