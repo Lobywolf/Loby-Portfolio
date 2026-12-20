@@ -7,6 +7,8 @@
   - [ ] `casos/app-transportistas.html` (Falabella.com): lo mismo. Revisar qué se puede mostrar (confidencialidad) y, si hace falta, difuminar los datos internos en las capturas.
   - [ ] Guardar las imágenes en `img/casos/` en formato .webp.
   - [ ] Opcional: un tercer caso (por ejemplo, el sitio de JEMO o el Shopify y sistema de cotizaciones de PTJ).
+- [ ] **Gumroad**: cuando la tienda tenga dirección pública, pon el enlace en la tarjeta "Secciones para tiendas Shopify" (en `index.html` hay un comentario que dice dónde) y borra la línea "Pronto a la venta en Gumroad".
+- [ ] **Automatización con Claude**: sumar capturas del asistente, de la app de finanzas y de las secciones de Shopify, y quitarles la etiqueta "En construcción".
 - [ ] **Testimonios**: pedir 1 o 2 frases cortas a jefaturas o clientes (por ejemplo, a Carolina Riquelme) y agregarlas al sitio.
 - [ ] **Herramientas**: completar la info que falta en algunas tarjetas (nivel o años). Decidir si Pixabay y Pinterest siguen en la lista o se quitan.
 

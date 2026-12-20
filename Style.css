@@ -548,11 +548,12 @@ html:not(.js) .timeline-tip { display: none; }
 .tool-group:nth-of-type(4) { --k: var(--c-cyan); }
 .tool-group:nth-of-type(5) { --k: var(--c-violet); }
 .tool-group:nth-of-type(6) { --k: var(--c-amber); }
-.project-guide li:nth-child(1), #ux-web { --k: var(--c-cyan); }
-.project-guide li:nth-child(2), #fichas-tecnicas { --k: var(--c-amber); }
-.project-guide li:nth-child(3), #multimedia { --k: var(--c-rose); }
-.project-guide li:nth-child(4), #rrss { --k: var(--c-green); }
-.project-guide li:nth-child(5), #impreso { --k: var(--c-violet); }
+.project-guide li:nth-child(1), #automatizacion { --k: var(--c-blue); }
+.project-guide li:nth-child(2), #ux-web { --k: var(--c-cyan); }
+.project-guide li:nth-child(3), #fichas-tecnicas { --k: var(--c-amber); }
+.project-guide li:nth-child(4), #multimedia { --k: var(--c-rose); }
+.project-guide li:nth-child(5), #rrss { --k: var(--c-green); }
+.project-guide li:nth-child(6), #impreso { --k: var(--c-violet); }
 .timeline-stop:nth-child(2) { --k: var(--c-violet); }
 .timeline-stop:nth-child(3) { --k: var(--c-cyan); }
 .timeline-stop:nth-child(4) { --k: var(--c-blue); }
@@ -743,3 +744,4 @@ html:not(.js) .timeline-tip { display: none; }
 .skill-grid li.skill-featured { grid-column: 1 / -1; border-color: var(--tint-border-strong); background: linear-gradient(120deg, var(--card-tint), transparent 70%), var(--surface); }
 .skill-featured .logo-tile img { width: 24px; height: 24px; }
 .tool-card.tool-card-featured { border-color: var(--tint-border-strong); background: linear-gradient(140deg, var(--card-tint), transparent 75%), var(--surface); }
+.project-note { margin-top: 10px !important; font-size: .875rem !important; color: var(--muted); }
